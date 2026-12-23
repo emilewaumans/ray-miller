@@ -104,6 +104,7 @@ img, svg { display: block; max-width: 100%; }
 .hero { height: 100vh; height: 100svh; min-height: 560px; }
 .hero .mark { position: absolute; left: -2vw; top: 50%; transform: translateY(-50%); font-size: 23.5vw; z-index: 2; }
 .float { position: absolute; will-change: transform; }
+.float > img { display: block; width: 100%; height: auto; }
 .float.under { z-index: 1; } .float.over { z-index: 3; }
 .f1 { width: 24vw; left: 68%; top: -10%; }
 .f3 { width: 24vw; left: 24%; top: 50%; } .f4 { width: 22vw; left: 60%; top: 66%; }
@@ -116,7 +117,7 @@ img, svg { display: block; max-width: 100%; }
 .concept .txt p + p { margin-top: 14px; }
 .concept .big, .magnet .big, .yours .big { position: absolute; font-size: 25vw; z-index: 2; left: -1vw; bottom: 4vh; }
 .concept .r1 { position: absolute; width: 38vw; right: 7vw; top: 8vh; z-index: 1; }
-.concept .r2 { position: absolute; width: 36vw; left: 12vw; top: 46vh; z-index: 3; }
+.concept .r2 { position: absolute; width: 18vw; left: 12vw; bottom: calc(4vh + 9vw); z-index: 3; }
 .magnet { min-height: 150vh; background: #fff; }
 .magnet .big { bottom: auto; top: 10vh; font-size: 19vw; }
 .magnet .exp { position: absolute; right: 1vw; top: 32vh; width: min(58vw, 820px); z-index: 3; }
@@ -186,7 +187,7 @@ img, svg { display: block; max-width: 100%; }
   .hair { display: none; }
   .concept { min-height: 175vh; min-height: 175svh; }
   .concept .txt { top: 15svh; left: var(--pad); right: var(--pad); max-width: none; }
-  .concept .r1 { width: 66vw; right: -6vw; top: 34svh; } .concept .r2 { width: 68vw; left: -8vw; top: 66svh; }
+  .concept .r1 { width: 66vw; right: -6vw; top: 34svh; } .concept .r2 { width: 34vw; left: -8vw; bottom: calc(3svh + 9vw); }
   .concept .big { bottom: 3svh; }
   .magnet { min-height: 135svh; }
   .magnet .big { top: 11svh; font-size: 30vw; }

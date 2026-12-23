@@ -2,8 +2,9 @@
   const $ = id => document.getElementById(id);
   const base = RM.get(new URLSearchParams(location.search).get('preset'));
   const state = { ...(base ? base.colors : RM.get('sage').colors) };
+  state.remote = state.remote || state.body;
   const name = base ? base.name : 'Custom';
-  const lists = { body: RM.palette, tray: RM.palette, lining: RM.leather };
+  const lists = { body: RM.palette, tray: RM.palette, lining: RM.leather, remote: RM.palette };
 
   $('stage').innerHTML = RM.speakerSVG(state, { items: true });
   const svg = $('stage').firstElementChild;
@@ -15,6 +16,7 @@
     svg.style.setProperty('--rm-body', state.body);
     svg.style.setProperty('--rm-tray', state.tray);
     svg.style.setProperty('--rm-lining', state.lining);
+    svg.style.setProperty('--rm-remote', state.remote);
     for (const part in lists) {
       $('n-' + part).textContent = state[part].toUpperCase();
       $('sw-' + part).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === state[part]));
@@ -27,7 +29,7 @@
   paint();
   $('items').onchange = e => { svg.querySelector('.rm-items').style.display = e.target.checked ? '' : 'none'; };
 
-  const item = () => ({ name: `${name} speaker`, colors: { ...state }, price: RM.PRICE });
+  const item = () => ({ name: `${name} speaker + remote`, colors: { ...state }, price: RM.PRICE });
   $('add').onclick = () => RMCart.add(item());
   $('buy').onclick = () => { RMCart.add(item()); document.getElementById('order').click(); };
 
