@@ -5,12 +5,12 @@ window.RM = (() => {
   const palette = ['#E9B02E', '#34527F', '#D6532B', '#A2A68B'];
   const leather = ['#9C6445', '#2B2B2B', '#ECE8E1'];
   const presets = [
-    { id: 'midnight',   name: 'Midnight',   colors: { body: '#34527F', tray: '#34527F', lining: '#2B2B2B' } },
-    { id: 'sunshine',   name: 'Sunshine',   colors: { body: '#E9B02E', tray: '#E9B02E', lining: '#ECE8E1' } },
-    { id: 'denim',      name: 'Denim',      colors: { body: '#34527F', tray: '#34527F', lining: '#9C6445' } },
-    { id: 'terracotta', name: 'Terracotta', colors: { body: '#D6532B', tray: '#D6532B', lining: '#9C6445' } },
-    { id: 'sage',       name: 'Sage',       colors: { body: '#A2A68B', tray: '#A2A68B', lining: '#9C6445' } },
-    { id: 'honey',      name: 'Honey',      colors: { body: '#E9B02E', tray: '#E9B02E', lining: '#9C6445' } },
+    { id: 'midnight',   name: 'Midnight',   colors: { body: '#34527F', tray: '#34527F', lining: '#2B2B2B', remote: '#34527F' } },
+    { id: 'sunshine',   name: 'Sunshine',   colors: { body: '#E9B02E', tray: '#E9B02E', lining: '#ECE8E1', remote: '#E9B02E' } },
+    { id: 'denim',      name: 'Denim',      colors: { body: '#34527F', tray: '#34527F', lining: '#9C6445', remote: '#34527F' } },
+    { id: 'terracotta', name: 'Terracotta', colors: { body: '#D6532B', tray: '#D6532B', lining: '#9C6445', remote: '#D6532B' } },
+    { id: 'sage',       name: 'Sage',       colors: { body: '#A2A68B', tray: '#A2A68B', lining: '#9C6445', remote: '#A2A68B' } },
+    { id: 'honey',      name: 'Honey',      colors: { body: '#E9B02E', tray: '#E9B02E', lining: '#9C6445', remote: '#E9B02E' } },
   ];
 
   /* Isometric speaker, drawn to match the renders: rounded body with smooth top band + perforated grille,
@@ -118,7 +118,7 @@ window.RM = (() => {
     const trayPts = rr(0.1, 0.1, W - 0.1, D - 0.1, 0.9), holePts = rr(0.4, 0.4, W - 0.4, D - 0.4, 0.6), stitch = rr(0.62, 0.62, W - 0.62, D - 0.62, 0.45);
     const wt = walls(trayPts, H, zT, 'var(--rm-tray)');
 
-    let itemsG = '';
+    let itemsG = '', remoteG = '';
     if (items) {
       const item = (x0, y0, x1, y1, r, h, side, topFill, extra = '') => {
         const pts = rr(x0, y0, x1, y1, r), w = walls(pts, zL, zL + h, side);
@@ -128,8 +128,12 @@ window.RM = (() => {
       const phoneTop = rr(1.0, 1.0, 3.7, 2.4, 0.25), zp = zL + 0.14;
       const phone = item(0.95, 0.95, 3.75, 2.45, 0.3, 0.14, '#aeb1b8', '#b9bcc2',
         top(phoneTop, zp + 0.005, 'fill="#101216"') + top(phoneTop, zp + 0.006, `fill="url(#${id}g)"`) + top(rr(1.08, 1.5, 1.26, 1.9, 0.09), zp + 0.008, 'fill="#000"'));
-      const pillItem = item(1.5, 2.95, 3.3, 3.75, 0.4, 0.22, 'var(--rm-body)', 'var(--rm-body)',
-        top(rr(1.5, 2.95, 3.3, 3.75, 0.4), zL + 0.225, `fill="url(#${id}s2)"`) + `<path d="M${xy(1.95, 3.35, zL + 0.23)}L${xy(2.85, 3.35, zL + 0.23)}" stroke="#000" stroke-opacity=".28" stroke-width="1.5" stroke-linecap="round"/>`);
+      // remote: its own color (--rm-remote), always visible; long pill, inset button strip, red dot
+      const zr = zL + 0.23, strip = rr(1.55, 3.28, 3.55, 3.52, 0.12);
+      remoteG = item(1.25, 3.0, 3.85, 3.8, 0.4, 0.22, 'var(--rm-remote)', 'var(--rm-remote)',
+        top(rr(1.25, 3.0, 3.85, 3.8, 0.4), zr, `fill="url(#${id}s2)"`) + top(strip, zr, 'fill="#000" opacity=".16"')
+        + `<path d="M${xy(1.8, 3.4, zr)}h.01M${xy(2.2, 3.4, zr)}h.01M${xy(2.6, 3.4, zr)}h.01M${xy(3.0, 3.4, zr)}h.01M${xy(3.35, 3.4, zr)}h.01" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>`
+        + top(circle(1.55, 3.18, 0.04, 8), zr, 'fill="#e23b2e"'));
       const caseR = rr(4.35, 2.85, 5.6, 4.1, 0.45);
       const caseItem = item(4.35, 2.85, 5.6, 4.1, 0.45, 0.4, '#e4e1db', '#f5f3ef',
         top(caseR, zL + 0.405, `fill="url(#${id}s2)"`) + `<path d="${outline(caseR, zL + 0.2)}" stroke="#000" stroke-opacity=".16" stroke-width="1" fill="none"/>` + top(circle(4.97, 3.95, 0.05, 8), zL + 0.41, 'fill="#000" opacity=".35"'));
@@ -143,7 +147,7 @@ window.RM = (() => {
         return sd(shaft, brass) + sd(circle(hx, hy, 0.26, 14), brass) + top(circle(hx, hy, 0.09, 8), kz + 0.01, 'fill="#000" opacity=".4"');
       };
       const keys = key(5) + key(32) + key(60) + top(ring, kz + 0.02, `fill="none" stroke="${brass}" stroke-width="2"`);
-      itemsG = `<g class="rm-items">${phone}${pillItem}${caseItem}${keys}</g>`;
+      itemsG = `<g class="rm-items">${phone}${caseItem}${keys}</g>`;
     }
 
     const trayG = `<g class="rm-trayg">${wt.out}
@@ -154,9 +158,9 @@ window.RM = (() => {
       ${top(holePts, zL, 'fill="var(--rm-lining)"')}${top(holePts, zL, `fill="url(#${id}s2)"`)}
       ${lite ? '' : top(holePts, zL, `fill="#000" filter="url(#${id}n)" opacity=".32"`)}
       <polygon points="${stitch.map(([x, y]) => xy(x, y, zL)).join(' ')}" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1" stroke-dasharray="2 2.6"/>
-      ${itemsG}</g>`;
+      ${itemsG}${remoteG}</g>`;
 
-    const style = c ? `style="--rm-body:${c.body};--rm-tray:${c.tray};--rm-lining:${c.lining}"` : '';
+    const style = c ? `style="--rm-body:${c.body};--rm-tray:${c.tray};--rm-lining:${c.lining};--rm-remote:${c.remote || c.body}"` : '';
     const inner = part === 'body' ? shadowEl + bodyG : part === 'tray' ? trayG : shadowEl + bodyG + trayG;
     return `<svg class="rm-svg rm-${part}" viewBox="0 0 400 360" ${style} xmlns="http://www.w3.org/2000/svg" ${part === 'tray' ? 'aria-hidden="true"' : 'role="img" aria-label="Ray-Miller speaker with magnetic tray"'}>${defs}${inner}</svg>`;
   }

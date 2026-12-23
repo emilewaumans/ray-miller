@@ -30,7 +30,7 @@
       <div class="line">
         <div class="thumb">${RM.speakerSVG(it.colors, { lite: true })}</div>
         <div class="info"><strong>${it.name}</strong>
-          <div class="dots">${['body', 'tray', 'lining'].map(p => `<span title="${p}" style="background:${it.colors[p]}"></span>`).join('')}</div>
+          <div class="dots">${['body', 'tray', 'lining', 'remote'].map(p => `<span title="${p}" style="background:${it.colors[p]}"></span>`).join('')}</div>
           <div class="qty"><button data-q="${k}:-1" aria-label="Less">−</button>${it.qty}<button data-q="${k}:1" aria-label="More">+</button></div>
         </div><strong>${RM.euro(it.price * it.qty)}</strong>
       </div>`).join('') : '<p class="empty">Your cart is empty.</p>';
@@ -48,7 +48,7 @@
 
   window.RMCart = {
     add(item) {
-      const same = items.find(i => i.name === item.name && ['body', 'tray', 'lining'].every(p => i.colors[p] === item.colors[p]));
+      const same = items.find(i => i.name === item.name && ['body', 'tray', 'lining', 'remote'].every(p => i.colors[p] === item.colors[p]));
       same ? same.qty++ : items.push({ ...item, qty: 1 });
       save(); open(true);
     },
