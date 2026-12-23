@@ -84,8 +84,18 @@ window.RM = (() => {
     const plinth = walls(plinthPts, -0.3, 0.03, 'var(--rm-body)', { dark: 0.4 });
     const wb = walls(bodyPts, 0, H, 'var(--rm-body)', { dots: true, z0: 0.5, z1: H - 0.7 });
     const light = (u0, u1, z) => `M${xy(u0, D, z)}L${xy(u1, D, z)}`;
-    const pill = rr(1.3, 2.0, 3.9, 2.62, 0.3).map(([u, z]) => xy(u, D, z)).join(' ');
-    const icons = [1.75, 2.2, 2.65, 3.1, 3.5].map(u => light(u - 0.07, u + 0.07, 2.31)).join('');
+    const pill = rr(2.1, 1.55, 5.3, 2.15, 0.3).map(([u, z]) => xy(u, D, z)).join(' ');
+    // controls, left to right: skip back, volume up, play/pause, volume down, skip forward
+    const I = (u, z) => xy(u, D, z), zc = 1.85, h = 0.09;
+    const tri = (u, dir) => `M${I(u - dir * h, zc - h)}L${I(u + dir * h, zc)}L${I(u - dir * h, zc + h)}Z`;
+    const bar = (u, hh = h) => `M${I(u, zc - hh)}L${I(u, zc + hh)}`;
+    const icons = [
+      bar(2.38) + tri(2.5, -1),
+      `M${I(3.0, zc)}L${I(3.2, zc)}` + bar(3.1, 0.1),
+      tri(3.64, 1) + bar(3.76, 0.08) + bar(3.82, 0.08),
+      `M${I(4.2, zc)}L${I(4.4, zc)}`,
+      tri(4.84, 1) + bar(4.96),
+    ].join('');
     const shadowEl = lite
       ? `<ellipse cx="${f(P(W / 2, D / 2, 0)[0])}" cy="${f(P(W / 2, D / 2, 0)[1] + 8)}" rx="180" ry="62" fill="#000" opacity=".08"/>`
       : `<ellipse cx="${f(P(W / 2, D / 2, 0)[0])}" cy="${f(P(W / 2, D / 2, 0)[1] + 10)}" rx="172" ry="58" fill="#000" opacity=".3" filter="url(#${id}b)"/>`;
@@ -99,9 +109,9 @@ window.RM = (() => {
       <path d="${outline(bodyPts, H)}" stroke="#fff" stroke-opacity=".4" stroke-width="1.2" fill="none"/>
       <polygon points="${pill}" fill="#000" opacity=".13"/>
       <polygon points="${pill}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1" transform="translate(0 1)"/>
-      <path d="${icons}" stroke="#000" stroke-opacity=".42" stroke-width="1.7" stroke-linecap="round"/>
-      <path class="rm-glow" d="${light(1.3, 3.9, 2.86)}" stroke="#8CF0A0" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/>
-      <path class="rm-bar" d="${light(1.3, 3.9, 2.86)}" stroke="#8CF0A0" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="${icons}" fill="#000" fill-opacity=".42" stroke="#000" stroke-opacity=".42" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="rm-glow" d="${light(2.1, 5.3, 2.5)}" stroke="#8CF0A0" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/>
+      <path class="rm-bar" d="${light(2.1, 5.3, 2.5)}" stroke="#8CF0A0" stroke-width="2.6" stroke-linecap="round"/>
     </g>`;
 
     // ---- tray ----
