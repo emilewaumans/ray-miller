@@ -1,7 +1,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const base = RM.get(new URLSearchParams(location.search).get('preset'));
-  const state = { ...(base ? base.colors : RM.presets[0].colors) };
+  const state = { ...(base ? base.colors : RM.get('sage').colors) };
   const name = base ? base.name : 'Custom';
   const lists = { body: RM.palette, tray: RM.palette, lining: RM.leather };
 

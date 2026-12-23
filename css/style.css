@@ -67,6 +67,7 @@ img, svg { display: block; max-width: 100%; }
 .card { background: #fff; border: 1px solid var(--line); padding: 14px; display: flex; flex-direction: column; transition: transform .25s var(--ease-out), border-color .25s; }
 .card:active { transform: scale(.985); }
 .card .media { margin: 10px 6px 0; }
+.card.own { border-style: dashed; }
 .card .meta { display: flex; justify-content: space-between; align-items: end; margin-top: 12px; }
 .card .meta .price { font-size: 20px; }
 .swatches { display: flex; gap: 5px; margin-bottom: 6px; }
@@ -159,8 +160,8 @@ img, svg { display: block; max-width: 100%; }
   /* customizer: the speaker stays pinned while you pick colors; buy bar sits at the bottom */
   .cust, .below { grid-template-columns: 1fr; }
   .cust { gap: 12px; }
-  .stage { position: sticky; top: calc(56px + env(safe-area-inset-top)); z-index: 20; aspect-ratio: auto; height: 36svh; min-height: 220px; padding: 6px; }
-  .stage .rm-svg { height: 100%; width: 100%; max-width: none; }
+  .stage { display: block; overflow: hidden; position: sticky; top: calc(56px + env(safe-area-inset-top)); z-index: 20; aspect-ratio: auto; height: 36svh; min-height: 220px; padding: 6px; }
+  .stage .rm-svg { height: 100%; width: 100%; max-width: none; overflow: hidden; }
   .panel h1 { font-size: 24px; } .panel .price { font-size: 22px; margin-bottom: 14px; }
   .sw { gap: 16px; padding: 4px 0 8px; }
   .sw button { width: 40px; height: 40px; }
