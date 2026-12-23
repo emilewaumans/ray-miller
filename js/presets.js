@@ -60,8 +60,8 @@ window.RM = (() => {
         + `<polygon points="${poly}" fill="url(#${gid})"/><polygon points="${poly}" fill="url(#${id}w)"/>`;
       let dots = '';
       if (o.dots) run.forEach(s => {
-        const cnt = Math.max(1, Math.round(s.len / 0.25));
-        for (let m = 0; m < cnt; m++) for (let z = o.z0, row = 0; z <= o.z1; z += 0.25, row++) {
+        const cnt = Math.max(1, Math.round(s.len / 0.14));
+        for (let m = 0; m < cnt; m++) for (let z = o.z0, row = 0; z <= o.z1; z += 0.14, row++) {
           const u = (m + 0.5 + (row % 2) * 0.5) / (cnt + 0.5), p = P(s.a[0] + s.dx * u, s.a[1] + s.dy * u, z);
           dots += `M${f(p[0])} ${f(p[1])}h.01`;
         }
@@ -82,7 +82,7 @@ window.RM = (() => {
     // ---- body ----
     const bodyPts = rr(0, 0, W, D, 1.0), plinthPts = rr(0.14, 0.14, W - 0.14, D - 0.14, 0.86);
     const plinth = walls(plinthPts, -0.3, 0.03, 'var(--rm-body)', { dark: 0.4 });
-    const wb = walls(bodyPts, 0, H, 'var(--rm-body)', { dots: true, z0: 0.55, z1: H - 0.6 });
+    const wb = walls(bodyPts, 0, H, 'var(--rm-body)', { dots: true, z0: 0.5, z1: H - 0.7 });
     const light = (u0, u1, z) => `M${xy(u0, D, z)}L${xy(u1, D, z)}`;
     const pill = rr(1.3, 2.0, 3.9, 2.62, 0.3).map(([u, z]) => xy(u, D, z)).join(' ');
     const icons = [1.75, 2.2, 2.65, 3.1, 3.5].map(u => light(u - 0.07, u + 0.07, 2.31)).join('');
@@ -90,8 +90,8 @@ window.RM = (() => {
       ? `<ellipse cx="${f(P(W / 2, D / 2, 0)[0])}" cy="${f(P(W / 2, D / 2, 0)[1] + 8)}" rx="180" ry="62" fill="#000" opacity=".08"/>`
       : `<ellipse cx="${f(P(W / 2, D / 2, 0)[0])}" cy="${f(P(W / 2, D / 2, 0)[1] + 10)}" rx="172" ry="58" fill="#000" opacity=".3" filter="url(#${id}b)"/>`;
     const bodyG = `<g class="rm-bodyg">${plinth.out}${wb.out}
-      <path d="${wb.dots}" stroke="#fff" stroke-opacity=".13" stroke-width="1.3" stroke-linecap="round" transform="translate(-.8 -.8)"/>
-      <path d="${wb.dots}" stroke="#000" stroke-opacity=".34" stroke-width="2.1" stroke-linecap="round"/>
+      <path d="${wb.dots}" stroke="#fff" stroke-opacity=".12" stroke-width="1" stroke-linecap="round" transform="translate(-.8 -.8)"/>
+      <path d="${wb.dots}" stroke="#000" stroke-opacity=".3" stroke-width="1.5" stroke-linecap="round"/>
       <path d="${outline(bodyPts, 0.03)}" stroke="#000" stroke-opacity=".3" stroke-width="1.3" fill="none"/>
       <path d="${outline(bodyPts, H - 0.42)}" stroke="#000" stroke-opacity=".32" stroke-width="1.2" fill="none"/>
       <path d="${outline(bodyPts, H - 0.4)}" stroke="#fff" stroke-opacity=".16" stroke-width="1" fill="none"/>
