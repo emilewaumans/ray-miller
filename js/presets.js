@@ -1,7 +1,7 @@
-// Shared data + helpers. Renders live in img/<id>.webp (transparent cutouts); a drawn placeholder shows if one is missing.
+// Shared data + helpers. Renders live in img/<id>.webp (+ img/m/<id>.webp for phones); a drawn speaker shows while loading or if missing.
 window.RM = (() => {
   const PRICE = 149;
-  // Only the colors that exist in the renders: speaker/tray = blue, yellow, red, green; lining = brown, black, white.
+  // Only the colors that exist in the renders: speaker/tray = yellow, blue, red, green; lining = brown, black, white.
   const palette = ['#E9B02E', '#34527F', '#D6532B', '#A2A68B'];
   const leather = ['#9C6445', '#2B2B2B', '#ECE8E1'];
   const presets = [
@@ -13,63 +13,157 @@ window.RM = (() => {
     { id: 'honey',      name: 'Honey',      colors: { body: '#E9B02E', tray: '#E9B02E', lining: '#9C6445' } },
   ];
 
-  // Isometric speaker (rounded box, perforated sides) + magnetic tray. Colors come from CSS vars so they change live.
-  function speakerSVG(c) {
-    const W = 7.4, D = 5.2, H = 3.4, S = 33;
+  /* Isometric speaker, drawn to match the renders: rounded body with smooth top band + perforated grille,
+     touch-control pill with light bar, dark plinth, lipped tray with stitched leather, optional items on the tray.
+     Colors come from CSS vars (--rm-body/--rm-tray/--rm-lining) so they recolor live.
+     opts.part: 'all' | 'body' | 'tray' (two stacked svgs let the tray move as its own GPU layer)
+     opts.items: show phone / pill / earbud case / keys; opts.lite: no filters (cart thumbnails). */
+  let uid = 0;
+  function speakerSVG(c, opts = {}) {
+    const part = opts.part || 'all', items = !!opts.items, lite = !!opts.lite;
+    const id = 'rm' + (++uid) + '-';
+    const W = 7.4, D = 5.2, H = 3.4, S = 33, zT = H + 0.38, zL = zT - 0.09;
+    const f = n => n.toFixed(1);
     const P = (x, y, z) => [169 + (x - y) * 0.866 * S, 135 + (x + y) * 0.5 * S - z * S];
-    const pt = (x, y, z) => P(x, y, z).map(n => n.toFixed(1)).join(',');
-    // rounded-rectangle footprint, counter-clockwise, inset by i
-    const foot = i => {
-      const r = Math.max(0.25, 1.0 - i), pts = [];
-      [[W - i - r, i + r, -90], [W - i - r, D - i - r, 0], [i + r, D - i - r, 90], [i + r, i + r, 180]].forEach(([cx, cy, a0]) => {
+    const xy = (x, y, z) => { const p = P(x, y, z); return f(p[0]) + ',' + f(p[1]); };
+    // rounded rectangle footprint (counter-clockwise)
+    const rr = (x0, y0, x1, y1, r) => {
+      r = Math.min(r, (x1 - x0) / 2, (y1 - y0) / 2); const pts = [];
+      [[x1 - r, y0 + r, -90], [x1 - r, y1 - r, 0], [x0 + r, y1 - r, 90], [x0 + r, y0 + r, 180]].forEach(([cx, cy, a0]) => {
         for (let k = 0; k <= 6; k++) { const a = (a0 + 15 * k) * Math.PI / 180; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
       });
       return pts;
     };
-    const top = (pts, z, attrs) => `<polygon points="${pts.map(([x, y]) => pt(x, y, z)).join(' ')}" ${attrs}/>`;
-    // side wall of an extruded footprint: only segments facing the viewer, shaded by their normal
-    const walls = (pts, z0, z1, v, dots) => {
-      let out = '', holes = '';
-      pts.forEach((a, k) => {
-        const b = pts[(k + 1) % pts.length], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
-        if (!len) return;
-        const nx = dy / len, ny = -dx / len;
-        if (nx + ny <= 0.02) return;
-        const shade = (0.25 + 0.11 * (nx - ny)).toFixed(2);
-        const q = [pt(a[0], a[1], z0), pt(b[0], b[1], z0), pt(b[0], b[1], z1), pt(a[0], a[1], z1)].join(' ');
-        out += `<polygon points="${q}" fill="var(${v})" stroke="var(${v})" stroke-width=".7"/><polygon points="${q}" fill="#000" opacity="${shade}"/>`;
-        if (dots) {
-          const n = Math.max(1, Math.round(len / 0.3));
-          for (let m = 0; m < n; m++) for (let z = z0 + 0.45; z < z1 - 0.3; z += 0.3) {
-            const u = (m + 0.5 + (Math.round((z - z0) / 0.3) % 2) * 0.5) / (n + 0.5);
-            const [sx, sy] = P(a[0] + dx * u, a[1] + dy * u, z).map(v => v.toFixed(1));
-            holes += `<circle cx="${sx}" cy="${sy}" r="1.1" fill="#000" opacity=".26"/>`;
-          }
+    const circle = (cx, cy, r, n = 18) => Array.from({ length: n }, (_, k) => [cx + r * Math.cos(k * 2 * Math.PI / n), cy + r * Math.sin(k * 2 * Math.PI / n)]);
+    const top = (pts, z, attrs) => `<polygon points="${pts.map(([x, y]) => xy(x, y, z)).join(' ')}" ${attrs}/>`;
+    // wall segments, with a flag for the ones facing the viewer
+    const segAll = pts => pts.map((a, k) => {
+      const b = pts[(k + 1) % pts.length], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+      const nx = dy / (len || 1), ny = -dx / (len || 1);
+      return { a, b, dx, dy, len, nx, ny, vis: len > 0 && nx + ny > 0.02 };
+    });
+    const segs = pts => segAll(pts).filter(s => s.vis);
+    const outline = (pts, z) => segs(pts).map(s => `M${xy(s.a[0], s.a[1], z)}L${xy(s.b[0], s.b[1], z)}`).join('');
+    let gi = 0;
+    // The visible wall is ONE polygon (no seams between the little curve segments), shaded by a left-to-right gradient.
+    const walls = (pts, z0, z1, fill, o = {}) => {
+      const all = segAll(pts), n = all.length;
+      let start = all.findIndex((s, k) => s.vis && !all[(k - 1 + n) % n].vis);
+      if (start < 0) return { out: '', dots: '' };
+      const run = []; for (let k = start; all[k % n].vis && run.length < n; k++) run.push(all[k % n]);
+      const bot = run.map(s => [s.a[0], s.a[1], z0]).concat([[run[run.length - 1].b[0], run[run.length - 1].b[1], z0]]);
+      const tp = bot.map(([x, y]) => [x, y, z1]).reverse();
+      const poly = bot.concat(tp).map(([x, y, z]) => xy(x, y, z)).join(' ');
+      const sx = bot.map(([x, y]) => P(x, y, z0)[0]), gid = `${id}x${gi++}`, d = o.dark || 0;
+      let out = `<polygon points="${poly}" fill="${fill}" stroke="${fill}" stroke-width=".7" stroke-linejoin="round"/>`
+        + `<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${f(Math.min(...sx))}" y1="0" x2="${f(Math.max(...sx))}" y2="0"><stop offset="0" stop-color="#000" stop-opacity="${(0.05 + d).toFixed(2)}"/><stop offset=".5" stop-color="#000" stop-opacity="${(0.2 + d).toFixed(2)}"/><stop offset="1" stop-color="#000" stop-opacity="${Math.min(0.9, 0.46 + d).toFixed(2)}"/></linearGradient>`
+        + `<polygon points="${poly}" fill="url(#${gid})"/><polygon points="${poly}" fill="url(#${id}w)"/>`;
+      let dots = '';
+      if (o.dots) run.forEach(s => {
+        const cnt = Math.max(1, Math.round(s.len / 0.25));
+        for (let m = 0; m < cnt; m++) for (let z = o.z0, row = 0; z <= o.z1; z += 0.25, row++) {
+          const u = (m + 0.5 + (row % 2) * 0.5) / (cnt + 0.5), p = P(s.a[0] + s.dx * u, s.a[1] + s.dy * u, z);
+          dots += `M${f(p[0])} ${f(p[1])}h.01`;
         }
       });
-      return out + holes;
+      return { out, dots };
     };
-    const body = foot(0), trayOuter = foot(0.1), hole = foot(0.4);
-    const zT = H + 0.38;
-    const bar = `<line x1="${pt(1.6, D, 2.7).split(',')[0]}" y1="${pt(1.6, D, 2.7).split(',')[1]}" x2="${pt(3.4, D, 2.7).split(',')[0]}" y2="${pt(3.4, D, 2.7).split(',')[1]}" stroke="#8CF0A0" stroke-width="3" stroke-linecap="round"/>`;
+
+    const defs = `<defs>
+      <linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+      <linearGradient id="${id}s" gradientUnits="userSpaceOnUse" x1="70" y1="10" x2="330" y2="250"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>
+      <linearGradient id="${id}s2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".26"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      ${lite ? '' : `<filter id="${id}b" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+      <filter id="${id}sb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4"/></filter>
+      <filter id="${id}n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.1 -.42"/><feComposite in2="SourceGraphic" operator="in"/></filter>`}
+    </defs>`;
+
+    // ---- body ----
+    const bodyPts = rr(0, 0, W, D, 1.0), plinthPts = rr(0.14, 0.14, W - 0.14, D - 0.14, 0.86);
+    const plinth = walls(plinthPts, -0.3, 0.03, 'var(--rm-body)', { dark: 0.4 });
+    const wb = walls(bodyPts, 0, H, 'var(--rm-body)', { dots: true, z0: 0.55, z1: H - 0.6 });
+    const light = (u0, u1, z) => `M${xy(u0, D, z)}L${xy(u1, D, z)}`;
+    const pill = rr(1.3, 2.0, 3.9, 2.62, 0.3).map(([u, z]) => xy(u, D, z)).join(' ');
+    const icons = [1.75, 2.2, 2.65, 3.1, 3.5].map(u => light(u - 0.07, u + 0.07, 2.31)).join('');
+    const shadowEl = lite
+      ? `<ellipse cx="${f(P(W / 2, D / 2, 0)[0])}" cy="${f(P(W / 2, D / 2, 0)[1] + 8)}" rx="180" ry="62" fill="#000" opacity=".08"/>`
+      : `<ellipse cx="${f(P(W / 2, D / 2, 0)[0])}" cy="${f(P(W / 2, D / 2, 0)[1] + 10)}" rx="172" ry="58" fill="#000" opacity=".3" filter="url(#${id}b)"/>`;
+    const bodyG = `<g class="rm-bodyg">${plinth.out}${wb.out}
+      <path d="${wb.dots}" stroke="#fff" stroke-opacity=".13" stroke-width="1.3" stroke-linecap="round" transform="translate(-.8 -.8)"/>
+      <path d="${wb.dots}" stroke="#000" stroke-opacity=".34" stroke-width="2.1" stroke-linecap="round"/>
+      <path d="${outline(bodyPts, 0.03)}" stroke="#000" stroke-opacity=".3" stroke-width="1.3" fill="none"/>
+      <path d="${outline(bodyPts, H - 0.42)}" stroke="#000" stroke-opacity=".32" stroke-width="1.2" fill="none"/>
+      <path d="${outline(bodyPts, H - 0.4)}" stroke="#fff" stroke-opacity=".16" stroke-width="1" fill="none"/>
+      ${top(bodyPts, H, 'fill="var(--rm-body)" stroke="var(--rm-body)" stroke-width=".7"')}${top(bodyPts, H, `fill="url(#${id}s)"`)}
+      <path d="${outline(bodyPts, H)}" stroke="#fff" stroke-opacity=".4" stroke-width="1.2" fill="none"/>
+      <polygon points="${pill}" fill="#000" opacity=".13"/>
+      <polygon points="${pill}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1" transform="translate(0 1)"/>
+      <path d="${icons}" stroke="#000" stroke-opacity=".42" stroke-width="1.7" stroke-linecap="round"/>
+      <path class="rm-glow" d="${light(1.3, 3.9, 2.86)}" stroke="#8CF0A0" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/>
+      <path class="rm-bar" d="${light(1.3, 3.9, 2.86)}" stroke="#8CF0A0" stroke-width="2.6" stroke-linecap="round"/>
+    </g>`;
+
+    // ---- tray ----
+    const trayPts = rr(0.1, 0.1, W - 0.1, D - 0.1, 0.9), holePts = rr(0.4, 0.4, W - 0.4, D - 0.4, 0.6), stitch = rr(0.62, 0.62, W - 0.62, D - 0.62, 0.45);
+    const wt = walls(trayPts, H, zT, 'var(--rm-tray)');
+
+    let itemsG = '';
+    if (items) {
+      const item = (x0, y0, x1, y1, r, h, side, topFill, extra = '') => {
+        const pts = rr(x0, y0, x1, y1, r), w = walls(pts, zL, zL + h, side);
+        const sh = `<polygon points="${pts.map(([x, y]) => xy(x + 0.24, y + 0.18, zL)).join(' ')}" fill="#000" opacity=".32"${lite ? '' : ` filter="url(#${id}sb)"`}/>`;
+        return sh + w.out + top(pts, zL + h, `fill="${topFill}"`) + extra;
+      };
+      const phoneTop = rr(1.0, 1.0, 3.7, 2.4, 0.25), zp = zL + 0.14;
+      const phone = item(0.95, 0.95, 3.75, 2.45, 0.3, 0.14, '#aeb1b8', '#b9bcc2',
+        top(phoneTop, zp + 0.005, 'fill="#101216"') + top(phoneTop, zp + 0.006, `fill="url(#${id}g)"`) + top(rr(1.08, 1.5, 1.26, 1.9, 0.09), zp + 0.008, 'fill="#000"'));
+      const pillItem = item(1.5, 2.95, 3.3, 3.75, 0.4, 0.22, 'var(--rm-body)', 'var(--rm-body)',
+        top(rr(1.5, 2.95, 3.3, 3.75, 0.4), zL + 0.225, `fill="url(#${id}s2)"`) + `<path d="M${xy(1.95, 3.35, zL + 0.23)}L${xy(2.85, 3.35, zL + 0.23)}" stroke="#000" stroke-opacity=".28" stroke-width="1.5" stroke-linecap="round"/>`);
+      const caseR = rr(4.35, 2.85, 5.6, 4.1, 0.45);
+      const caseItem = item(4.35, 2.85, 5.6, 4.1, 0.45, 0.4, '#e4e1db', '#f5f3ef',
+        top(caseR, zL + 0.405, `fill="url(#${id}s2)"`) + `<path d="${outline(caseR, zL + 0.2)}" stroke="#000" stroke-opacity=".16" stroke-width="1" fill="none"/>` + top(circle(4.97, 3.95, 0.05, 8), zL + 0.41, 'fill="#000" opacity=".35"'));
+      // keys: brass ring + three keys fanning out
+      const brass = '#b9a16c', kz = zL + 0.05, ring = circle(4.45, 1.55, 0.36, 20);
+      const key = ang => {
+        const a = ang * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), x0 = 4.45 + c * 0.3, y0 = 1.55 + s * 0.3, len = 1.5, w = 0.1;
+        const shaft = [[x0 - s * w, y0 + c * w], [x0 + c * len - s * w, y0 + s * len + c * w], [x0 + c * len + s * w, y0 + s * len - c * w], [x0 + s * w, y0 - c * w]];
+        const hx = x0 + c * (len + 0.2), hy = y0 + s * (len + 0.2);
+        const sd = (pts, fill) => top(pts.map(([x, y]) => [x + 0.14, y + 0.12]), zL, `fill="#000" opacity=".3"`) + top(pts, kz, `fill="${fill}" stroke="#7d6a3e" stroke-width=".6"`);
+        return sd(shaft, brass) + sd(circle(hx, hy, 0.26, 14), brass) + top(circle(hx, hy, 0.09, 8), kz + 0.01, 'fill="#000" opacity=".4"');
+      };
+      const keys = key(5) + key(32) + key(60) + top(ring, kz + 0.02, `fill="none" stroke="${brass}" stroke-width="2"`);
+      itemsG = `<g class="rm-items">${phone}${pillItem}${caseItem}${keys}</g>`;
+    }
+
+    const trayG = `<g class="rm-trayg">${wt.out}
+      ${top(trayPts, zT, 'fill="var(--rm-tray)" stroke="var(--rm-tray)" stroke-width=".7"')}${top(trayPts, zT, `fill="url(#${id}s)"`)}
+      <path d="${outline(trayPts, zT)}" stroke="#fff" stroke-opacity=".5" stroke-width="1.3" fill="none"/>
+      <path d="${outline(trayPts, H + 0.02)}" stroke="#000" stroke-opacity=".3" stroke-width="1.2" fill="none"/>
+      ${top(holePts, zT, 'fill="var(--rm-tray)"')}${top(holePts, zT, 'fill="#000" opacity=".34"')}
+      ${top(holePts, zL, 'fill="var(--rm-lining)"')}${top(holePts, zL, `fill="url(#${id}s2)"`)}
+      ${lite ? '' : top(holePts, zL, `fill="#000" filter="url(#${id}n)" opacity=".32"`)}
+      <polygon points="${stitch.map(([x, y]) => xy(x, y, zL)).join(' ')}" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1" stroke-dasharray="2 2.6"/>
+      ${itemsG}</g>`;
+
     const style = c ? `style="--rm-body:${c.body};--rm-tray:${c.tray};--rm-lining:${c.lining}"` : '';
-    return `<svg class="rm-svg" viewBox="0 0 400 360" ${style} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ray-Miller speaker with magnetic tray">
-      <ellipse cx="${P(W / 2, D / 2, 0)[0].toFixed(1)}" cy="${P(W / 2, D / 2, 0)[1].toFixed(1)}" rx="180" ry="66" fill="#000" opacity=".07"/>
-      <g id="rm-body">${walls(body, 0, H, '--rm-body', true)}${top(body, H, 'fill="var(--rm-body)" stroke="var(--rm-body)" stroke-width=".7"')}${bar}</g>
-      <g id="rm-tray">${walls(trayOuter, H, zT, '--rm-tray', false)}${top(trayOuter, zT, 'fill="var(--rm-tray)" stroke="var(--rm-tray)" stroke-width=".7"')}
-        ${top(hole, zT, 'fill="var(--rm-tray)"')}${top(hole, zT, 'fill="#000" opacity=".3"')}${top(hole, zT - 0.09, 'fill="var(--rm-lining)"')}</g>
-    </svg>`;
+    const inner = part === 'body' ? shadowEl + bodyG : part === 'tray' ? trayG : shadowEl + bodyG + trayG;
+    return `<svg class="rm-svg rm-${part}" viewBox="0 0 400 360" ${style} xmlns="http://www.w3.org/2000/svg" ${part === 'tray' ? 'aria-hidden="true"' : 'role="img" aria-label="Ray-Miller speaker with magnetic tray"'}>${defs}${inner}</svg>`;
   }
 
-  // Real render if img/<id>.webp exists, otherwise the drawn placeholder.
-  function media(p) {
+  // Real render if available (small file on phones), otherwise the drawn placeholder.
+  const small = () => matchMedia('(max-width: 800px)').matches;
+  function media(p, eager) {
     const d = document.createElement('div');
     d.className = 'media';
     const img = new Image();
     img.alt = `${p.name} speaker`;
-    img.onload = () => { d.innerHTML = ''; d.appendChild(img); window.ScrollTrigger && ScrollTrigger.refresh(); };
-    d.innerHTML = speakerSVG(p.colors);
-    img.src = `img/${p.id}.webp`;
+    img.decoding = 'async';
+    if (!eager) img.loading = 'lazy';
+    d.innerHTML = speakerSVG(p.colors, { lite: true });
+    d.appendChild(img); // must be in the DOM or lazy loading never starts; the box has a fixed aspect so nothing shifts
+    img.onload = () => { img.classList.add('ready'); setTimeout(() => d.querySelector('.rm-svg')?.remove(), 400); };
+    img.src = `img/${small() ? 'm/' : ''}${p.id}.webp`;
     return d;
   }
 

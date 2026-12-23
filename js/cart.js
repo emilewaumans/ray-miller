@@ -19,7 +19,7 @@
     <div class="thanks" id="thanks"><div><h2>Thank you!</h2><p>This is a demo, so no speaker is on its way, but your design would be.</p><a class="btn solid" href="shop.html">Back to shop <i></i></a></div></div>`);
 
   const $ = id => document.getElementById(id);
-  const open = v => { $('drawer').classList.toggle('open', v); $('scrim').classList.toggle('open', v); $('drawer').setAttribute('aria-hidden', !v); };
+  const open = v => { $('drawer').classList.toggle('open', v); $('scrim').classList.toggle('open', v); $('drawer').setAttribute('aria-hidden', !v); document.documentElement.classList.toggle('lock', v); };
 
   function render() {
     const n = items.reduce((s, i) => s + i.qty, 0);
@@ -28,7 +28,7 @@
     $('order').disabled = !items.length;
     $('cart-body').innerHTML = items.length ? items.map((it, k) => `
       <div class="line">
-        <div class="thumb">${RM.speakerSVG(it.colors)}</div>
+        <div class="thumb">${RM.speakerSVG(it.colors, { lite: true })}</div>
         <div class="info"><strong>${it.name}</strong>
           <div class="dots">${['body', 'tray', 'lining'].map(p => `<span title="${p}" style="background:${it.colors[p]}"></span>`).join('')}</div>
           <div class="qty"><button data-q="${k}:-1" aria-label="Less">−</button>${it.qty}<button data-q="${k}:1" aria-label="More">+</button></div>

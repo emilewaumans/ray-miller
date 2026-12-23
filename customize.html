@@ -2,17 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f7f4">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Customize - Ray-Miller</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="customize-page">
 <nav class="nav">
   <div class="l"><a href="index.html">Home</a><a href="shop.html">Shop</a></div>
   <a class="logo" href="index.html">Ray-Miller</a>
-  <div class="r"><button class="link" data-cart-open>Cart (<span data-cart-count>0</span>)</button><a class="btn solid" href="customize.html">Design it yourself <i></i></a></div>
+  <div class="r"><a class="only-m" href="shop.html">Shop</a><button class="link" data-cart-open>Cart (<span data-cart-count>0</span>)</button><a class="btn solid" href="customize.html"><span>Design<span class="long"> it yourself</span></span> <i></i></a></div>
 </nav>
 <main class="page">
   <div class="cust">
@@ -23,6 +25,7 @@
       <div class="part"><h2>Speaker <span id="n-body"></span></h2><div class="sw" id="sw-body"></div></div>
       <div class="part"><h2>Magnetic tray <span id="n-tray"></span></h2><div class="sw" id="sw-tray"></div></div>
       <div class="part"><h2>Leather lining <span id="n-lining"></span></h2><div class="sw" id="sw-lining"></div></div>
+      <label class="tog"><input type="checkbox" id="items" checked> Show items on the tray</label>
       <p class="desc">A compact speaker with a magnetic tray that snaps onto the top: keep your keys, a phone or a drink coaster within reach. Choose a color for the speaker, the tray and the leather lining inside it.</p>
       <div class="actions"><button class="btn solid" id="buy">Buy now <i></i></button><button class="btn" id="add">Add to cart <i></i></button></div>
     </div>
