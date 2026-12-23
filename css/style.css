@@ -185,7 +185,7 @@ img, svg { display: block; max-width: 100%; }
   .f1 { width: 56vw; left: 44%; top: 9%; } .f3 { width: 58vw; left: -10%; top: 42%; } .f4 { width: 56vw; left: 48%; top: 50%; }
   .side { left: var(--pad); right: var(--pad); max-width: none; bottom: calc(4svh + env(safe-area-inset-bottom)); }
   .hair { display: none; }
-  .concept { min-height: 175vh; min-height: 175svh; }
+  .concept { min-height: 118vh; min-height: 118svh; }
   .concept .txt { top: 15svh; left: var(--pad); right: var(--pad); max-width: none; }
   .concept .r1 { width: 66vw; right: -6vw; top: 34svh; } .concept .r2 { width: 34vw; left: -8vw; bottom: calc(3svh + 9vw); }
   .concept .big { bottom: 3svh; }
