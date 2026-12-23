@@ -5,7 +5,7 @@
   const name = base ? base.name : 'Custom';
   const lists = { body: RM.palette, tray: RM.palette, lining: RM.leather };
 
-  $('stage').innerHTML = RM.speakerSVG(state);
+  $('stage').innerHTML = RM.speakerSVG(state, { items: true });
   const svg = $('stage').firstElementChild;
   $('title').textContent = base ? `${base.name} (editable)` : 'Your design';
   $('price').textContent = RM.euro(RM.PRICE);
@@ -25,6 +25,7 @@
     $('sw-' + part).onclick = e => { const c = e.target.dataset.c; if (c) { state[part] = c; paint(); } };
   }
   paint();
+  $('items').onchange = e => { svg.querySelector('.rm-items').style.display = e.target.checked ? '' : 'none'; };
 
   const item = () => ({ name: `${name} speaker`, colors: { ...state }, price: RM.PRICE });
   $('add').onclick = () => RMCart.add(item());
