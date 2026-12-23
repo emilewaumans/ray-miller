@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop - Ray-Miller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="l"><a href="index.html">Home</a><a class="on" href="shop.html">Shop</a></div>
+  <a class="logo" href="index.html">Ray-Miller</a>
+  <div class="r"><button class="link" data-cart-open>Cart (<span data-cart-count>0</span>)</button><a class="btn solid" href="customize.html">Design it yourself <i></i></a></div>
+</nav>
+<main class="page">
+  <h1>Pick a design.</h1>
+  <p style="max-width:46ch;margin-bottom:28px">Six ready-made colorways. Love one as it is, or open it in the customizer and change the speaker, tray and leather lining.</p>
+  <div class="grid" id="grid"></div>
+</main>
+<script src="js/presets.js"></script>
+<script>
+  const grid = document.getElementById('grid');
+  RM.presets.forEach(p => {
+    const a = document.createElement('a');
+    a.className = 'card'; a.href = `customize.html?preset=${p.id}`;
+    a.appendChild(RM.media(p));
+    a.insertAdjacentHTML('beforeend', `<div class="meta"><div><div class="swatches">${Object.values(p.colors).map(c => `<span style="background:${c}"></span>`).join('')}</div>${p.name}</div><span class="price">${RM.euro(RM.PRICE)}</span></div>`);
+    grid.appendChild(a);
+  });
+</script>
+<script src="js/cart.js"></script>
+</body>
+</html>
