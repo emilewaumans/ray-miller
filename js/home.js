@@ -2,6 +2,10 @@
   const P = RM.presets;
   // fill every floating slot with a preset render (hero images load eagerly, the rest lazily)
   document.querySelectorAll('[data-p]').forEach(el => el.appendChild(RM.media(P[+el.dataset.p % P.length], !!el.closest('.hero'))));
+  // concept: the yellow speaker is replaced by the yellow remote
+  const rem = new Image(); rem.alt = 'Ray-Miller remote'; rem.decoding = 'async'; rem.loading = 'lazy';
+  rem.src = `img/${matchMedia('(max-width: 800px)').matches ? 'm/' : ''}remote.webp`;
+  document.querySelector('.concept .r2').replaceChildren(rem);
   const row = document.getElementById('row');
   [0, 1, 4, 3].forEach(i => { const d = document.createElement('div'); d.appendChild(RM.media(P[i])); row.appendChild(d); });
 
@@ -45,7 +49,7 @@
       gsap.fromTo(bodySvg.querySelectorAll('.rm-glow'), { attr: { 'stroke-opacity': 1 } }, { attr: { 'stroke-opacity': 0.35 }, duration: 1.1, ease: 'power2.out' });
     };
     gsap.fromTo(traySvg, { yPercent: -46 }, { yPercent: 0, ease: 'power3.in', onComplete: snap,
-      scrollTrigger: { trigger: '#exp', start: 'top 90%', end: 'center 50%', scrub: smooth } });
+      scrollTrigger: { trigger: '#exp', start: 'top 100%', end: 'center 70%', scrub: 0.15 } });
     if (!phone) scrub('.magnet .big', { xPercent: -6 }, '.magnet');
 
     // Yours: colors cycle through the presets with scroll (CSS fades the fills).
