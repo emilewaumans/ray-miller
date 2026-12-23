@@ -122,7 +122,8 @@ img, svg { display: block; max-width: 100%; }
 .foot { padding: 24px var(--pad); display: flex; justify-content: space-between; color: var(--mute); font-size: 13px; border-top: 1px solid var(--line); }
 
 @media (max-width: 800px) {
-  .nav .l a:not(.btn) { display: none; }
+  .nav { grid-template-columns: 1fr auto; } .nav .l { display: none; } .nav .logo { grid-column: 1; justify-self: start; font-size: 18px; }
+  .nav .r { grid-column: 2; gap: 12px; white-space: nowrap; } .nav .btn { padding: 7px 10px; font-size: 12px; white-space: nowrap; }
   .cust, .below { grid-template-columns: 1fr; }
   .hero .mark { font-size: 24vw; } .f1 { width: 44vw; } .f3 { width: 42vw; left: 8%; } .f4 { width: 38vw; }
   .concept .r1 { width: 56vw; right: 4vw; top: 36vh; } .concept .r2 { width: 52vw; left: 4vw; top: 64vh; }
