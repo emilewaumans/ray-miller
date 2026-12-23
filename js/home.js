@@ -45,14 +45,14 @@
       gsap.fromTo(bodySvg.querySelectorAll('.rm-glow'), { attr: { 'stroke-opacity': 1 } }, { attr: { 'stroke-opacity': 0.35 }, duration: 1.1, ease: 'power2.out' });
     };
     gsap.fromTo(traySvg, { yPercent: -46 }, { yPercent: 0, ease: 'power3.in', onComplete: snap,
-      scrollTrigger: { trigger: '#exp', start: 'top 85%', end: phone ? 'top 45%' : 'top 35%', scrub: smooth } });
+      scrollTrigger: { trigger: '#exp', start: 'top 90%', end: 'center 50%', scrub: smooth } });
     if (!phone) scrub('.magnet .big', { xPercent: -6 }, '.magnet');
 
     // Yours: colors cycle through the presets with scroll (CSS fades the fills).
     const rec = document.querySelector('#rec .rm-svg'), tag = document.getElementById('tag');
     let last = -1;
     ScrollTrigger.create({
-      trigger: '.yours', start: 'top 60%', end: 'bottom 70%',
+      trigger: '.yours', start: 'top 70%', end: 'center 50%',
       onUpdate: s => {
         const i = Math.min(P.length - 1, Math.floor(s.progress * P.length));
         if (i === last) return; last = i;
@@ -65,8 +65,8 @@
 
     // Finale: renders slide in.
     document.querySelectorAll('#row > div').forEach((el, i) => phone
-      ? gsap.fromTo(el, { yPercent: 25 + (i % 2) * 15, opacity: 0 }, { yPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 70%', scrub: smooth } })
-      : gsap.fromTo(el, { yPercent: 60 + i * 20, xPercent: i < 2 ? -40 : 40 }, { yPercent: 25, xPercent: 0, ease: 'none', scrollTrigger: { trigger: '#finale', start: 'top 80%', end: 'center 60%', scrub: smooth } }));
+      ? gsap.fromTo(el, { yPercent: 25 + (i % 2) * 15, opacity: 0 }, { yPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 50%', scrub: smooth } })
+      : gsap.fromTo(el, { yPercent: 60 + i * 20, xPercent: i < 2 ? -40 : 40 }, { yPercent: 25, xPercent: 0, ease: 'none', scrollTrigger: { trigger: '#finale', start: 'top 80%', end: 'top 30%', scrub: smooth } }));
   });
 
   window.addEventListener('load', () => ScrollTrigger.refresh());
