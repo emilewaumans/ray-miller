@@ -19,7 +19,7 @@
   gsap.set(rings, { xPercent: -50, yPercent: -50, scale: 0.3, opacity: 0 });
 
   const mm = gsap.matchMedia();
-  mm.add({ phone: '(max-width: 800px)', reduce: '(prefers-reduced-motion: reduce)' }, ctx => {
+  mm.add({ all: 'all', phone: '(max-width: 800px)', reduce: '(prefers-reduced-motion: reduce)' }, ctx => {
     const { phone, reduce } = ctx.conditions;
     if (reduce) return;
     const smooth = phone ? 0.25 : 0.6, k = phone ? 0.45 : 1; // phones: lighter, less lag, smaller travel
