@@ -1,0 +1,40 @@
+(() => {
+  const $ = id => document.getElementById(id);
+  const base = RM.get(new URLSearchParams(location.search).get('preset'));
+  const state = { ...(base ? base.colors : RM.presets[0].colors) };
+  const name = base ? base.name : 'Custom';
+  const lists = { body: RM.palette, tray: RM.palette, lining: RM.leather };
+
+  $('stage').innerHTML = RM.speakerSVG(state);
+  const svg = $('stage').firstElementChild;
+  $('title').textContent = base ? `${base.name} (editable)` : 'Your design';
+  $('price').textContent = RM.euro(RM.PRICE);
+  document.title = `${name} - Customize - Ray-Miller`;
+
+  function paint() {
+    svg.style.setProperty('--rm-body', state.body);
+    svg.style.setProperty('--rm-tray', state.tray);
+    svg.style.setProperty('--rm-lining', state.lining);
+    for (const part in lists) {
+      $('n-' + part).textContent = state[part].toUpperCase();
+      $('sw-' + part).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === state[part]));
+    }
+  }
+  for (const part in lists) {
+    $('sw-' + part).innerHTML = lists[part].map(c => `<button data-c="${c}" style="background:${c}" aria-label="${part} ${c}"></button>`).join('');
+    $('sw-' + part).onclick = e => { const c = e.target.dataset.c; if (c) { state[part] = c; paint(); } };
+  }
+  paint();
+
+  const item = () => ({ name: `${name} speaker`, colors: { ...state }, price: RM.PRICE });
+  $('add').onclick = () => RMCart.add(item());
+  $('buy').onclick = () => { RMCart.add(item()); document.getElementById('order').click(); };
+
+  RM.presets.filter(p => p !== base).slice(0, 3).forEach(p => {
+    const a = document.createElement('a');
+    a.className = 'card'; a.href = `customize.html?preset=${p.id}`;
+    a.appendChild(RM.media(p));
+    a.insertAdjacentHTML('beforeend', `<div class="meta"><div class="swatches">${Object.values(p.colors).map(c => `<span style="background:${c}"></span>`).join('')}</div><span>${p.name}</span><span class="price">${RM.euro(RM.PRICE)}</span></div>`);
+    $('similar').appendChild(a);
+  });
+})();
