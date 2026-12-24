@@ -8,7 +8,7 @@
 <title>Shop - Ray-Miller</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body>
 <nav class="nav">
@@ -21,7 +21,7 @@
   <p style="max-width:46ch;margin-bottom:28px">Six ready-made colorways. Love one as it is, or open it in the customizer and change the speaker, tray and leather lining.</p>
   <div class="grid" id="grid"></div>
 </main>
-<script src="js/presets.js?v=13"></script>
+<script src="js/presets.js?v=14"></script>
 <script>
   const grid = document.getElementById('grid');
   RM.presets.forEach(p => {
@@ -36,6 +36,6 @@
   own.innerHTML = `<div class="media">${RM.speakerSVG(RM.get('sage').colors, { lite: true })}</div><div class="meta"><div><div class="swatches">${RM.palette.map(c => `<span style="background:${c}"></span>`).join('')}</div>Design your own</div><span class="price">&rarr;</span></div>`;
   grid.appendChild(own);
 </script>
-<script src="js/cart.js?v=13"></script>
+<script src="js/cart.js?v=14"></script>
 </body>
 </html>

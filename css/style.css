@@ -182,7 +182,7 @@ img, svg { display: block; max-width: 100%; }
   /* home */
   .hero .mark { left: 3vw; top: 45%; font-size: 31vw; line-height: .84; }
   .hero .mark span { display: block; }
-  .f1 { width: 56vw; left: 44%; top: 9%; } .f3 { width: 58vw; left: -10%; top: 42%; } .f4 { width: 56vw; left: 48%; top: 50%; }
+  .f1 { width: 56vw; left: 44%; top: 9%; } .f3 { width: 58vw; left: -10%; top: 42%; } .f4 { width: 56vw; left: 48%; top: 54%; }
   .side { left: var(--pad); right: var(--pad); max-width: none; bottom: calc(4svh + env(safe-area-inset-bottom)); }
   .hair { display: none; }
   .concept { min-height: 92vh; min-height: 92svh; }
