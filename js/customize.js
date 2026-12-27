@@ -1,22 +1,19 @@
 (() => {
   const $ = id => document.getElementById(id);
   const base = RM.get(new URLSearchParams(location.search).get('preset'));
-  const state = { ...(base ? base.colors : RM.get('sage').colors) };
+  const state = { ...(base ? base.colors : RM.get('ivory').colors) };
   state.remote = state.remote || state.body;
   const name = base ? base.name : 'Custom';
   const lists = { body: RM.palette, tray: RM.palette, lining: RM.leather, remote: RM.palette };
 
-  $('stage').innerHTML = RM.speakerSVG(state, { items: true });
-  const svg = $('stage').firstElementChild;
+  $('stage').innerHTML = RM.layers(state, { items: true, sizes: '(max-width: 800px) 100vw, 560px' });
+  const stack = $('stage').firstElementChild;
   $('title').textContent = base ? `${base.name} (editable)` : 'Your design';
   $('price').textContent = RM.euro(RM.PRICE);
   document.title = `${name} - Customize - Ray-Miller`;
 
   function paint() {
-    svg.style.setProperty('--rm-body', state.body);
-    svg.style.setProperty('--rm-tray', state.tray);
-    svg.style.setProperty('--rm-lining', state.lining);
-    svg.style.setProperty('--rm-remote', state.remote);
+    RM.paintLayers(stack, state);
     for (const part in lists) {
       $('n-' + part).textContent = state[part].toUpperCase();
       $('sw-' + part).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === state[part]));
@@ -27,7 +24,7 @@
     $('sw-' + part).onclick = e => { const c = e.target.dataset.c; if (c) { state[part] = c; paint(); } };
   }
   paint();
-  $('items').onchange = e => { svg.querySelector('.rm-items').style.display = e.target.checked ? '' : 'none'; };
+  $('items').onchange = e => { stack.lastElementChild.hidden = !e.target.checked; };
 
   const item = () => ({ name: `${name} speaker + remote`, colors: { ...state }, price: RM.PRICE });
   $('add').onclick = () => RMCart.add(item());

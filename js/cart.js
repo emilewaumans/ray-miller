@@ -28,7 +28,7 @@
     $('order').disabled = !items.length;
     $('cart-body').innerHTML = items.length ? items.map((it, k) => `
       <div class="line">
-        <div class="thumb">${RM.speakerSVG(it.colors, { lite: true })}</div>
+        <div class="thumb">${RM.layers(it.colors, { sizes: '80px' })}</div>
         <div class="info"><strong>${it.name}</strong>
           <div class="dots">${['body', 'tray', 'lining', 'remote'].map(p => `<span title="${p}" style="background:${it.colors[p]}"></span>`).join('')}</div>
           <div class="qty"><button data-q="${k}:-1" aria-label="Less">−</button>${it.qty}<button data-q="${k}:1" aria-label="More">+</button></div>

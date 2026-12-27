@@ -8,11 +8,11 @@
 <title>Ray-Miller - speakers with a magnetic tray</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="stylesheet" href="css/style.css?v=16">
 </head>
 <body>
 <nav class="nav">
-  <div class="l"><a href="shop.html">Shop</a><a href="#concept">Concept</a></div>
+  <div class="l"><a href="shop.html">Shop</a><a href="#remote">Features</a></div>
   <a class="logo" href="index.html">Ray-Miller</a>
   <div class="r"><a class="only-m" href="shop.html">Shop</a><button class="link" data-cart-open>Cart (<span data-cart-count>0</span>)</button><a class="btn" href="customize.html"><span>Design<span class="long"> it yourself</span></span> <i></i></a></div>
 </nav>
@@ -23,40 +23,104 @@
   <div class="float under f3" data-p="5"></div>
   <div class="float over f4" data-p="3"></div>
   <h1 class="mark"><span>Ray-</span><span>Miller</span></h1>
-  <div class="side"><b><span class="p">€</span>149</b>Ray-Miller is a compact speaker with a magnetic tray on top. Pick a vibrant color, or mix your own.<br><a class="btn" href="shop.html">Shop designs <i></i></a></div>
+  <div class="side"><b><span class="p">€</span>149</b>Ray-Miller is a compact speaker with a magnetic tray on top. Pick a vibrant color, or mix your own.<br><a class="btn solid" href="customize.html">Design yours <i></i></a> <a class="btn" href="shop.html">Shop designs <i></i></a></div>
 </section>
 
-<section class="concept" id="concept">
-  <i class="hair" style="left:8%"></i><i class="hair" style="left:92%"></i>
-  <div class="txt"><p>The idea is simple: a speaker that also has a place for the small things. A tray snaps onto the top with magnets and sits there like it grew from the body.</p><p>Soft leather inside, strong color outside. Nothing else on the surface.</p></div>
-  <div class="float r1" data-p="4"></div>
-  <div class="float r2" data-p="1"></div>
-  <h2 class="mark big">concept</h2>
+<section class="remote" id="remote">
+  <div class="copy">
+    <span class="eyebrow">01 &middot; The remote</span>
+    <h2>Music without<br>the phone.</h2>
+    <p>The remote plays, skips and sets the volume. Lay a hand on it and the music drops to level 1. Lost it? Ping it from your phone.</p>
+  </div>
+  <div class="vis" id="vis-remote" data-slot="remote-palm">
+    <div class="rstage">
+      <img class="rimg" id="rimg" alt="Ray-Miller remote">
+      <svg class="hand" viewBox="0 0 120 150" aria-hidden="true"><g fill="#fff" stroke="#151515" stroke-width="3" stroke-linejoin="round"><rect x="26" y="62" width="70" height="80" rx="30"/><rect x="26" y="14" width="14" height="60" rx="7"/><rect x="43" y="4" width="14" height="70" rx="7"/><rect x="60" y="8" width="14" height="66" rx="7"/><rect x="77" y="22" width="14" height="52" rx="7"/><rect x="6" y="66" width="14" height="46" rx="7" transform="rotate(-28 13 90)"/></g></svg>
+    </div>
+    <div class="vol" id="vol" aria-label="Volume"><div class="segs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="volt">Volume 7</span></div>
+  </div>
 </section>
 
-<section class="magnet">
-  <h2 class="mark big">attach</h2>
-  <div class="exp" id="exp"></div>
-  <div class="txt">Magnets in the speaker and tray pull together with a quiet click. Lift it off to charge, wipe it, or swap it for another color.</div>
+<section class="scene" id="tray">
+  <div class="stick">
+    <div class="copy">
+      <span class="eyebrow">02 &middot; The magnetic tray</span>
+      <h2>Snap it on.<br>Charge anything.</h2>
+      <p>Magnets hold the tray with a quiet snap. The whole surface charges, so there is no pad to aim at. A slot at the back holds your phone or tablet upright.</p>
+      <ul class="chips" id="chips">
+        <li><span>Phone</span><i><b></b></i><em>0%</em></li>
+        <li><span>Earbuds</span><i><b></b></i><em>0%</em></li>
+        <li><span>Remote</span><i><b></b></i><em>0%</em></li>
+      </ul>
+    </div>
+    <div class="vis" id="vis-charge" data-slot="charging"><div class="exp" id="exp"></div></div>
+  </div>
 </section>
 
-<section class="yours">
-  <h2 class="mark big">yours</h2>
-  <div class="rec" id="rec"></div>
-  <div class="tag" id="tag"></div>
-  <div class="txt">Three parts, your colors: the speaker, the tray and the leather lining.<br><a class="btn solid" href="customize.html">Design yours <i></i></a><a class="btn" href="shop.html">Ready-made <i></i></a></div>
+<section class="scene" id="stack">
+  <div class="stick">
+    <div class="copy">
+      <span class="eyebrow">03 &middot; Better together</span>
+      <h2>Stack them.<br>Or side by side.</h2>
+      <p>Set one speaker on another and it clicks on magnetically. Or stand them next to each other: they connect without a cable and play together.</p>
+      <ul class="pills" id="pills"><li class="on">1 high</li><li>2 high</li><li>3 high</li><li>Side by side</li></ul>
+    </div>
+    <div class="vis" id="vis-stack"><div class="stk" id="stk"></div></div>
+  </div>
 </section>
 
-<section class="finale" id="finale">
-  <div><h2 class="mark">Ray-Miller</h2><div class="cta"><a class="btn solid" href="customize.html">Design it yourself <i></i></a><a class="btn" href="shop.html">Shop designs <i></i></a></div></div>
-  <div class="row" id="row"></div>
+<section class="scene" id="rooms">
+  <div class="stick">
+    <div class="copy">
+      <span class="eyebrow">04 &middot; Every room</span>
+      <h2>Other room?<br>Still together.</h2>
+      <p>Over your wifi, speakers in different rooms connect to each other. Walk around with the remote and the music follows you.</p>
+    </div>
+    <div class="vis" id="vis-rooms"><div class="plan" id="plan"><div class="room r1 on"><span>Living room</span><svg class="wifi" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19a26 26 0 0 1 36 0M12 26a17 17 0 0 1 24 0M18 33a8 8 0 0 1 12 0M24 39h.1"/></svg><div class="spk"></div></div><div class="room r2"><span>Kitchen</span><svg class="wifi" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19a26 26 0 0 1 36 0M12 26a17 17 0 0 1 24 0M18 33a8 8 0 0 1 12 0M24 39h.1"/></svg><div class="spk"></div></div><div class="room r3"><span>Bedroom</span><svg class="wifi" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19a26 26 0 0 1 36 0M12 26a17 17 0 0 1 24 0M18 33a8 8 0 0 1 12 0M24 39h.1"/></svg><div class="spk"></div></div><div class="mover" id="mover"><img alt="" id="mimg" loading="lazy"></div></div></div>
+  </div>
+</section>
+
+<section class="scene" id="connect">
+  <div class="stick">
+    <div class="copy">
+      <span class="eyebrow">05 &middot; Connect everything</span>
+      <h2>Old speakers,<br>new tricks.</h2>
+      <p>Plug in up to two older speakers and they become smart ones. Add your record player by cable, your TV over HDMI and your phone over Bluetooth. Everything works simultaneously.</p>
+    </div>
+    <div class="vis" id="vis-connect"><div class="hub"><svg viewBox="0 0 600 470" role="img" aria-label="Old speakers, record player, TV and phone all connected to Ray-Miller"><path class="cable c-l" pathLength="1" d="M92 300C130 300 150 300 205 300"/><path class="cable c-r" pathLength="1" d="M508 300C470 300 450 300 395 300"/><path class="cable c-lp" pathLength="1" d="M100 148C100 214 190 182 235 240"/><path class="cable c-tv" pathLength="1" d="M300 138V215"/><path class="bt" d="M500 148C500 214 410 182 365 240"/><g transform="translate(60 300)"><g class="dev d-l"><rect x="-24" y="-30" width="48" height="60" rx="6"/><circle cy="10" r="13"/><circle cy="-15" r="5"/><text y="50">Old speaker</text><circle class="led" cx="36" cy="-30" r="5"/></g></g><g transform="translate(540 300)"><g class="dev d-r"><rect x="-24" y="-30" width="48" height="60" rx="6"/><circle cy="10" r="13"/><circle cy="-15" r="5"/><text y="50">Old speaker</text><circle class="led" cx="36" cy="-30" r="5"/></g></g><g transform="translate(100 70)"><g class="dev d-lp"><rect x="-36" y="-26" width="72" height="52" rx="7"/><circle cx="-7" r="20"/><circle cx="-7" r="3"/><path d="M27 -16V3L14 13"/><text y="50">Record player</text><text y="67" class="l2">cable</text><circle class="led" cx="36" cy="-30" r="5"/></g></g><g transform="translate(300 62)"><g class="dev d-tv"><rect x="-40" y="-28" width="80" height="48" rx="5"/><path d="M-16 28h32M0 20v8"/><text y="50">TV</text><text y="67" class="l2">HDMI</text><circle class="led" cx="36" cy="-30" r="5"/></g></g><g transform="translate(500 70)"><g class="dev d-ph"><rect x="-17" y="-30" width="34" height="60" rx="7"/><path d="M-6 22h12"/><text y="50">Phone</text><text y="67" class="l2">Bluetooth</text><circle class="led" cx="36" cy="-30" r="5"/></g></g><g id="all" class="badge"><rect x="140" y="436" width="320" height="38" rx="19"/><text x="300" y="461">All at the same time</text></g></svg><div class="core" id="core"></div></div></div>
+  </div>
+</section>
+
+<section class="more" id="more">
+  <h2>And everything else.</h2>
+  <p>The smaller things that make it easy to live with.</p>
+  <ul class="tiles"><li class="tile ic-phone"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 37h6"/></svg><h3>Your phone, if you want</h3><p>Use the app when it helps. You never have to.</p></li><li class="tile ic-mic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="5" width="12" height="22" rx="6"/><path d="M11 22a13 13 0 0 0 26 0M24 35v8M18 43h12"/></svg><h3>Talk to it</h3><p>&ldquo;Hey box, play&hellip;&rdquo; Voice control, hands free.</p></li><li class="tile ic-tap"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="d1" cx="12" cy="24" r="4"/><circle class="d2" cx="24" cy="24" r="4"/><circle class="d3" cx="36" cy="24" r="4"/></svg><h3>Tap for your music</h3><p>1 tap: radio. 2 taps: your playlist. 3 taps: surprise me.</p></li><li class="tile ic-bar"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="28" width="36" height="12" rx="6"/><path class="bar" d="M10 18h28" stroke="#3fbf6a" stroke-width="3"/></svg><h3>Light bar + touch buttons</h3><p>Shows volume, battery and connection. Buttons on the front.</p></li><li class="tile ic-ports"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="18" width="14" height="12" rx="6"/><circle cx="31" cy="24" r="6"/><path d="M42 20v8"/></svg><h3>Ports</h3><p>USB-C, headphone jack, left and right out.</p></li></ul>
+</section>
+
+<section class="scene" id="design">
+  <div class="stick">
+    <div class="copy">
+      <span class="eyebrow">06 &middot; Your colors</span>
+      <h2>Design it<br>yourself.</h2>
+      <p>Speaker, tray, leather and remote: pick every color. &euro;149 with tray and remote in the box.</p>
+      <p class="tag" id="tag">Sage</p>
+      <a class="btn solid big-cta" href="customize.html">Design yours <i></i></a>
+      <a class="quiet" href="#gallery">See ready-made</a>
+    </div>
+    <div class="vis" id="vis-design"></div>
+  </div>
+</section>
+
+<section class="gal" id="gallery">
+  <h2>Or start from one of ours.</h2>
+  <div class="grid" id="grid"></div>
 </section>
 <footer class="foot"><span>Ray-Miller</span><span>School project demo: nothing here is for sale.</span></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="js/presets.js?v=14"></script>
-<script src="js/cart.js?v=14"></script>
-<script src="js/home.js?v=14"></script>
+<script src="js/presets.js?v=16"></script>
+<script src="js/cart.js?v=16"></script>
+<script src="js/home.js?v=16"></script>
 </body>
 </html>

@@ -1,23 +1,38 @@
 // Shared data + helpers. Renders live in img/<id>.webp (+ img/m/<id>.webp for phones); a drawn speaker shows while loading or if missing.
 window.RM = (() => {
   const PRICE = 149;
-  // Only the colors that exist in the renders: speaker/tray = yellow, blue, red, green; lining = brown, black, white.
-  const palette = ['#E9B02E', '#34527F', '#D6532B', '#A2A68B'];
-  const leather = ['#9C6445', '#2B2B2B', '#ECE8E1'];
+  // Only the colors that exist in the renders: speaker/tray/remote = orange, navy, yellow, warm white; lining = brown, black, warm white.
+  const palette = ['#D2592C', '#374869', '#E8B732', '#F2ECE0'];
+  const leather = ['#9C6445', '#2B2B2B', '#F2ECE0'];
   const presets = [
-    { id: 'midnight',   name: 'Midnight',   colors: { body: '#34527F', tray: '#34527F', lining: '#2B2B2B', remote: '#34527F' } },
-    { id: 'sunshine',   name: 'Sunshine',   colors: { body: '#E9B02E', tray: '#E9B02E', lining: '#ECE8E1', remote: '#E9B02E' } },
-    { id: 'denim',      name: 'Denim',      colors: { body: '#34527F', tray: '#34527F', lining: '#9C6445', remote: '#34527F' } },
-    { id: 'terracotta', name: 'Terracotta', colors: { body: '#D6532B', tray: '#D6532B', lining: '#9C6445', remote: '#D6532B' } },
-    { id: 'sage',       name: 'Sage',       colors: { body: '#A2A68B', tray: '#A2A68B', lining: '#9C6445', remote: '#A2A68B' } },
-    { id: 'honey',      name: 'Honey',      colors: { body: '#E9B02E', tray: '#E9B02E', lining: '#9C6445', remote: '#E9B02E' } },
+    { id: 'midnight', name: 'Midnight', colors: { body: '#374869', tray: '#374869', lining: '#2B2B2B', remote: '#374869' } },
+    { id: 'sunshine', name: 'Sunshine', colors: { body: '#E8B732', tray: '#E8B732', lining: '#F2ECE0', remote: '#E8B732' } },
+    { id: 'denim', name: 'Denim', colors: { body: '#374869', tray: '#374869', lining: '#9C6445', remote: '#374869' } },
+    { id: 'terracotta', name: 'Terracotta', colors: { body: '#D2592C', tray: '#D2592C', lining: '#9C6445', remote: '#D2592C' } },
+    { id: 'ivory', name: 'Ivory', colors: { body: '#F2ECE0', tray: '#F2ECE0', lining: '#9C6445', remote: '#F2ECE0' } },
+    { id: 'honey', name: 'Honey', colors: { body: '#E8B732', tray: '#E8B732', lining: '#9C6445', remote: '#E8B732' } },
   ];
+
+  // Stacked render layers (img/layers). The file names say "red" for orange and "blue" for navy.
+  const file = { '#D2592C': 'red', '#374869': 'blue', '#E8B732': 'yellow', '#F2ECE0': 'white' };
+  const hide = { '#9C6445': 'brown', '#2B2B2B': 'black', '#F2ECE0': 'white' };
+  // unknown colors (a cart saved before the palette changed) fall back to white
+  const layerNames = c => [`body-${file[c.body] || 'white'}`, `tray-${file[c.tray] || 'white'}-${hide[c.lining] || 'brown'}`, `remote-${file[c.remote || c.body] || 'white'}`, 'items'];
+  const srcset = n => `img/layers/m/${n}.webp 640w, img/layers/${n}.webp 1600w`;
+  function layers(c, { items = false, sizes = '100vw' } = {}) {
+    return '<div class="layers">' + layerNames(c).slice(0, items ? 4 : 3).map((n, i) =>
+      `<img sizes="${sizes}" srcset="${srcset(n)}" alt="${i ? '' : 'Ray-Miller speaker with magnetic tray'}">`).join('') + '</div>';
+  }
+  function paintLayers(el, c) {
+    const n = layerNames(c);
+    el.querySelectorAll('img').forEach((img, i) => { if (img.getAttribute('srcset') !== srcset(n[i])) img.srcset = srcset(n[i]); });
+  }
 
   /* Isometric speaker, drawn to match the renders: rounded body with smooth top band + perforated grille,
      touch-control pill with light bar, dark plinth, lipped tray with stitched leather, optional items on the tray.
      Colors come from CSS vars (--rm-body/--rm-tray/--rm-lining) so they recolor live.
      opts.part: 'all' | 'body' | 'tray' (two stacked svgs let the tray move as its own GPU layer)
-     opts.items: show phone / pill / earbud case / keys; opts.lite: no filters (cart thumbnails). */
+     opts.dock: a phone standing in the slot at the back; opts.items: show phone / pill / earbud case / keys; opts.lite: no filters (cart thumbnails). */
   let uid = 0;
   function speakerSVG(c, opts = {}) {
     const part = opts.part || 'all', items = !!opts.items, lite = !!opts.lite;
@@ -123,20 +138,20 @@ window.RM = (() => {
       const item = (x0, y0, x1, y1, r, h, side, topFill, extra = '') => {
         const pts = rr(x0, y0, x1, y1, r), w = walls(pts, zL, zL + h, side);
         const sh = `<polygon points="${pts.map(([x, y]) => xy(x + 0.24, y + 0.18, zL)).join(' ')}" fill="#000" opacity=".32"${lite ? '' : ` filter="url(#${id}sb)"`}/>`;
-        return sh + w.out + top(pts, zL + h, `fill="${topFill}"`) + extra;
+        return sh + w.out + top(pts, zL + h, `fill="${topFill}"`) + extra + top(pts.map(([x, y]) => [x, y]), zL + h + 0.01, 'class="rm-chg" fill="none" stroke="#8CF0A0" stroke-linecap="round"');
       };
       const phoneTop = rr(1.0, 1.0, 3.7, 2.4, 0.25), zp = zL + 0.14;
-      const phone = item(0.95, 0.95, 3.75, 2.45, 0.3, 0.14, '#aeb1b8', '#b9bcc2',
-        top(phoneTop, zp + 0.005, 'fill="#101216"') + top(phoneTop, zp + 0.006, `fill="url(#${id}g)"`) + top(rr(1.08, 1.5, 1.26, 1.9, 0.09), zp + 0.008, 'fill="#000"'));
+      const phone = '<g class="it-phone">' + item(0.95, 0.95, 3.75, 2.45, 0.3, 0.14, '#aeb1b8', '#b9bcc2',
+        top(phoneTop, zp + 0.005, 'fill="#101216"') + top(phoneTop, zp + 0.006, `fill="url(#${id}g)"`) + top(rr(1.08, 1.5, 1.26, 1.9, 0.09), zp + 0.008, 'fill="#000"')) + '</g>';
       // remote: its own color (--rm-remote), always visible; long pill, inset button strip, red dot
       const zr = zL + 0.23, strip = rr(1.55, 3.28, 3.55, 3.52, 0.12);
-      remoteG = item(1.25, 3.0, 3.85, 3.8, 0.4, 0.22, 'var(--rm-remote)', 'var(--rm-remote)',
+      remoteG = '<g class="it-remote">' + item(1.25, 3.0, 3.85, 3.8, 0.4, 0.22, 'var(--rm-remote)', 'var(--rm-remote)',
         top(rr(1.25, 3.0, 3.85, 3.8, 0.4), zr, `fill="url(#${id}s2)"`) + top(strip, zr, 'fill="#000" opacity=".16"')
         + `<path d="M${xy(1.8, 3.4, zr)}h.01M${xy(2.2, 3.4, zr)}h.01M${xy(2.6, 3.4, zr)}h.01M${xy(3.0, 3.4, zr)}h.01M${xy(3.35, 3.4, zr)}h.01" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>`
-        + top(circle(1.55, 3.18, 0.04, 8), zr, 'fill="#e23b2e"'));
+        + top(circle(1.55, 3.18, 0.04, 8), zr, 'fill="#e23b2e"')) + '</g>';
       const caseR = rr(4.35, 2.85, 5.6, 4.1, 0.45);
-      const caseItem = item(4.35, 2.85, 5.6, 4.1, 0.45, 0.4, '#e4e1db', '#f5f3ef',
-        top(caseR, zL + 0.405, `fill="url(#${id}s2)"`) + `<path d="${outline(caseR, zL + 0.2)}" stroke="#000" stroke-opacity=".16" stroke-width="1" fill="none"/>` + top(circle(4.97, 3.95, 0.05, 8), zL + 0.41, 'fill="#000" opacity=".35"'));
+      const caseItem = '<g class="it-case">' + item(4.35, 2.85, 5.6, 4.1, 0.45, 0.4, '#e4e1db', '#f5f3ef',
+        top(caseR, zL + 0.405, `fill="url(#${id}s2)"`) + `<path d="${outline(caseR, zL + 0.2)}" stroke="#000" stroke-opacity=".16" stroke-width="1" fill="none"/>` + top(circle(4.97, 3.95, 0.05, 8), zL + 0.41, 'fill="#000" opacity=".35"')) + '</g>';
       // keys: brass ring + three keys fanning out
       const brass = '#b9a16c', kz = zL + 0.05, ring = circle(4.45, 1.55, 0.36, 20);
       const key = ang => {
@@ -147,7 +162,33 @@ window.RM = (() => {
         return sd(shaft, brass) + sd(circle(hx, hy, 0.26, 14), brass) + top(circle(hx, hy, 0.09, 8), kz + 0.01, 'fill="#000" opacity=".4"');
       };
       const keys = key(5) + key(32) + key(60) + top(ring, kz + 0.02, `fill="none" stroke="${brass}" stroke-width="2"`);
-      itemsG = `<g class="rm-items">${phone}${caseItem}${keys}</g>`;
+      itemsG = `<g class="rm-items">${phone}${caseItem}<g class="it-keys">${keys}</g></g>`;
+    }
+
+    // slot at the back of the tray: holds a phone or tablet upright
+    const groove = rr(1.1, 0.52, 6.6, 0.92, 0.2);
+    const slotG = top(groove, zL, 'fill="#000" opacity=".3"') + `<path d="${outline(groove, zL)}" stroke="#fff" stroke-opacity=".28" stroke-width="1" fill="none"/>`;
+    let dockG = '';
+    if (opts.dock) {
+      // leans back in the slot: y shrinks by K for every unit of height
+      const K = 0.28, W0 = 4.45, PW = 1.7, PH = 3.4, zb = zL - 0.05;
+      // flat drawing (100 units = 1 speaker unit, origin top-left of the phone) mapped onto the leaning plane
+      const face = y => { const o = P(W0, y - K * PH, zb + PH), k = S / 100; return `matrix(${[0.866 * k, 0.5 * k, -0.866 * K * k, (1 + 0.5 * K) * k, o[0], o[1]].map(n => n.toFixed(4)).join(' ')})`; };
+      const slab = (y, fill) => `<rect transform="${face(y)}" width="170" height="340" rx="28" fill="${fill}"/>`;
+      dockG = `<g class="it-dock">${slab(0.64, '#8d9097')}${slab(0.72, '#8d9097')}${slab(0.8, '#c3c6cc')}
+        <g transform="${face(0.8)}" font-family="'Inter Tight', Arial, sans-serif" fill="#fff" text-anchor="middle">
+          <rect x="7" y="7" width="156" height="326" rx="22" fill="#15161b"/>
+          <rect x="58" y="15" width="54" height="15" rx="7.5" fill="#000"/>
+          <linearGradient id="${id}art" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8B732"/><stop offset="1" stop-color="#D2592C"/></linearGradient>
+          <rect x="22" y="44" width="126" height="126" rx="12" fill="url(#${id}art)"/>
+          <circle cx="85" cy="107" r="30" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5"/><circle cx="85" cy="107" r="7"/>
+          <text x="85" y="199" font-size="20" font-weight="700">Slow Sunday</text>
+          <text x="85" y="219" font-size="15" fill-opacity=".65">The Millers</text>
+          <rect x="22" y="234" width="126" height="5" rx="2.5" fill-opacity=".28"/><rect x="22" y="234" width="52" height="5" rx="2.5"/>
+          <text x="22" y="254" font-size="11" fill-opacity=".6" text-anchor="start">1:24</text><text x="148" y="254" font-size="11" fill-opacity=".6" text-anchor="end">3:30</text>
+          <path d="M52 278v24l-16-12zM70 278v24l-16-12zM77 276h6v28h-6zM89 276h6v28h-6zM100 278v24l16-12zM118 278v24l16-12z"/>
+          <rect x="55" y="320" width="60" height="4" rx="2" fill-opacity=".6"/>
+        </g></g>`.replace(/\n\s*/g, '');
     }
 
     const trayG = `<g class="rm-trayg">${wt.out}
@@ -158,10 +199,11 @@ window.RM = (() => {
       ${top(holePts, zL, 'fill="var(--rm-lining)"')}${top(holePts, zL, `fill="url(#${id}s2)"`)}
       ${lite ? '' : top(holePts, zL, `fill="#000" filter="url(#${id}n)" opacity=".32"`)}
       <polygon points="${stitch.map(([x, y]) => xy(x, y, zL)).join(' ')}" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1" stroke-dasharray="2 2.6"/>
-      ${itemsG}${remoteG}</g>`;
+      ${slotG}${dockG}${itemsG}${remoteG}</g>`;
 
     const style = c ? `style="--rm-body:${c.body};--rm-tray:${c.tray};--rm-lining:${c.lining};--rm-remote:${c.remote || c.body}"` : '';
-    const inner = part === 'body' ? shadowEl + bodyG : part === 'tray' ? trayG : shadowEl + bodyG + trayG;
+    const sh0 = opts.noShadow ? '' : shadowEl;
+    const inner = part === 'body' ? sh0 + bodyG : part === 'tray' ? trayG : sh0 + bodyG + trayG;
     return `<svg class="rm-svg rm-${part}" viewBox="0 0 400 360" ${style} xmlns="http://www.w3.org/2000/svg" ${part === 'tray' ? 'aria-hidden="true"' : 'role="img" aria-label="Ray-Miller speaker with magnetic tray"'}>${defs}${inner}</svg>`;
   }
 
@@ -181,7 +223,22 @@ window.RM = (() => {
     return d;
   }
 
+  // shop grid (6 presets + "Design your own"), shared by shop.html and the homepage
+  function renderGrid(grid) {
+    presets.forEach(p => {
+      const a = document.createElement('a');
+      a.className = 'card'; a.href = `customize.html?preset=${p.id}`;
+      a.appendChild(media(p));
+      a.insertAdjacentHTML('beforeend', `<div class="meta"><div><div class="swatches">${Object.values(p.colors).map(c => `<span style="background:${c}"></span>`).join('')}</div>${p.name}</div><span class="price">${euro(PRICE)}</span></div>`);
+      grid.appendChild(a);
+    });
+    const own = document.createElement('a');
+    own.className = 'card own'; own.href = 'customize.html';
+    own.innerHTML = `<div class="media">${layers(get('ivory').colors, { sizes: '(max-width: 800px) 50vw, 400px' })}</div><div class="meta"><div><div class="swatches">${palette.map(c => `<span style="background:${c}"></span>`).join('')}</div>Design your own</div><span class="price">&rarr;</span></div>`;
+    grid.appendChild(own);
+  }
+
   const euro = n => '€' + n;
   const get = id => presets.find(p => p.id === id);
-  return { PRICE, palette, leather, presets, speakerSVG, media, euro, get };
+  return { PRICE, palette, leather, presets, speakerSVG, layers, paintLayers, media, renderGrid, euro, get };
 })();
