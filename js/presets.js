@@ -234,7 +234,18 @@ window.RM = (() => {
     });
     const own = document.createElement('a');
     own.className = 'card own'; own.href = 'customize.html';
-    own.innerHTML = `<div class="media">${layers(get('ivory').colors, { sizes: '(max-width: 800px) 50vw, 400px' })}</div><div class="meta"><div><div class="swatches">${palette.map(c => `<span style="background:${c}"></span>`).join('')}</div>Design your own</div><span class="price">&rarr;</span></div>`;
+    // a new mix every 2 seconds, so you see that every part can change color
+    const [orange, navy, yellow, ivory] = palette, [brown, , white] = leather;
+    const looks = [['ivory', ivory, orange, white, navy], ['midnight', navy, yellow, white, orange], ['orange', orange, navy, white, yellow], ['sunshine', yellow, navy, brown, ivory]];
+    own.innerHTML = `<div class="media">${looks.map(([id], i) => `<img class="${i ? '' : 'ready'}" loading="lazy" decoding="async" src="img/${small() ? 'm/' : ''}mix-${id}.webp" alt="${i ? '' : 'Speaker in changing colors'}">`).join('')}</div><div class="meta"><div><div class="swatches">${looks[0].slice(1).map(c => `<span style="background:${c}"></span>`).join('')}</div>Design your own</div><span class="price">&rarr;</span></div>`;
+    const pics = own.querySelectorAll('.media img'), dots = own.querySelectorAll('.swatches span');
+    let at = 0;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
+      const next = (at + 1) % looks.length;
+      if (!pics[next].complete || !pics[next].naturalWidth) return; // not loaded yet: keep the current one
+      pics[at].classList.remove('ready'); pics[next].classList.add('ready'); at = next;
+      dots.forEach((d, i) => { d.style.background = looks[at][i + 1]; });
+    }, 2000);
     grid.appendChild(own);
   }
 
