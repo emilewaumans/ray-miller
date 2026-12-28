@@ -224,7 +224,7 @@ window.RM = (() => {
     return d;
   }
 
-  // shop grid (6 presets + "Design your own"), shared by shop.html and the homepage
+  // shop grid ("Design your own" + 6 presets), shared by shop.html and the homepage
   function renderGrid(grid) {
     presets.forEach(p => {
       const a = document.createElement('a');
@@ -247,7 +247,7 @@ window.RM = (() => {
       pics[at].classList.remove('ready'); pics[next].classList.add('ready'); at = next;
       dots.forEach((d, i) => { d.style.background = looks[at][i + 1]; });
     }, 2000);
-    grid.appendChild(own);
+    grid.prepend(own); // first card
   }
 
   const euro = n => '€' + n;
