@@ -72,7 +72,16 @@ img, svg { display: block; max-width: 100%; }
 .card { background: #fff; border: 1px solid var(--line); padding: 14px; display: flex; flex-direction: column; transition: transform .25s var(--ease-out), border-color .25s; }
 .card:active { transform: scale(.985); }
 .card .media { margin: 10px 6px 0; }
-.card.own { border-style: dashed; } .card.own .media > img { transition-duration: .7s; } .card.own .swatches span { transition: background .7s; }
+/* "Design your own" is the main card: 2x2 next to the six ready-made ones, full width on smaller screens */
+#grid { grid-template-columns: repeat(5, 1fr); } #grid .meta { margin-top: auto; padding-top: 12px; }
+.card.own { grid-area: span 2 / span 2; border: 2px solid var(--ink); padding: 24px; }
+.card.own .media { flex: 1; margin: 0; }
+.card.own h3 { font-size: clamp(28px, 2.6vw, 38px); letter-spacing: -.04em; line-height: 1; margin: 12px 0 8px; }
+.card.own p { font-size: 15px; color: var(--mute); }
+.card.own .meta { gap: 16px; } .card.own .btn { flex: none; padding: 13px 20px; font-size: 15px; }
+.card.own .swatches span { width: 18px; height: 18px; }
+@media (max-width: 1100px) { #grid { grid-template-columns: repeat(3, 1fr); } .card.own { grid-area: auto / 1 / auto / -1; } .card.own .media { flex: none; width: min(100%, 520px); align-self: center; } }
+.card.own .media > img { transition-duration: .7s; } .card.own .swatches span { transition: background .7s; }
 .card .meta { display: flex; justify-content: space-between; align-items: end; margin-top: 12px; }
 .card .meta .price { font-size: 20px; }
 .swatches { display: flex; gap: 5px; margin-bottom: 6px; }
@@ -134,10 +143,11 @@ img, svg { display: block; max-width: 100%; }
 
   .page { padding: calc(68px + env(safe-area-inset-top)) var(--pad) calc(40px + env(safe-area-inset-bottom)); }
   .page h1 { font-size: 15vw; margin: 8px 0 14px; }
-  .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid, #grid { grid-template-columns: 1fr 1fr; gap: 10px; }
   .card { padding: 8px; }
   .card .media { margin: 4px 0 0; }
   .card .meta { margin-top: 8px; } .card .meta .price { font-size: 16px; }
+  .card.own { padding: 16px; } .card.own .meta { flex-direction: column; align-items: stretch; } .card.own .btn { justify-content: center; }
 
   /* customizer: the speaker stays pinned while you pick colors; buy bar sits at the bottom */
   .cust, .below { grid-template-columns: 1fr; }

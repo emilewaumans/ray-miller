@@ -238,7 +238,7 @@ window.RM = (() => {
     // a new mix every 2 seconds, so you see that every part can change color
     const [orange, navy, yellow, ivory] = palette, [brown, , white] = leather;
     const looks = [['ivory', ivory, orange, white, navy], ['midnight', navy, yellow, white, orange], ['orange', orange, navy, white, yellow], ['sunshine', yellow, navy, brown, ivory]];
-    own.innerHTML = `<div class="media">${looks.map(([id], i) => `<img class="${i ? '' : 'ready'}" loading="lazy" decoding="async" src="img/${small() ? 'm/' : ''}mix-${id}.webp" alt="${i ? '' : 'Speaker in changing colors'}">`).join('')}</div><div class="meta"><div><div class="swatches">${looks[0].slice(1).map(c => `<span style="background:${c}"></span>`).join('')}</div>Design your own</div><span class="price">&rarr;</span></div>`;
+    own.innerHTML = `<div class="media">${looks.map(([id], i) => `<img class="${i ? '' : 'ready'}" loading="lazy" decoding="async" src="img/${small() ? 'm/' : ''}mix-${id}.webp" alt="${i ? '' : 'Speaker in changing colors'}">`).join('')}</div><div class="meta"><div><div class="swatches">${looks[0].slice(1).map(c => `<span style="background:${c}"></span>`).join('')}</div><h3>Design your own</h3><p>Speaker, tray, leather and remote: you pick every color.</p></div><span class="btn solid">Start designing <i></i></span></div>`;
     const pics = own.querySelectorAll('.media img'), dots = own.querySelectorAll('.swatches span');
     let at = 0;
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
