@@ -1,7 +1,8 @@
 (() => {
   const $ = id => document.getElementById(id);
   const base = RM.get(new URLSearchParams(location.search).get('preset'));
-  const state = { ...(base ? base.colors : RM.get('ivory').colors) };
+  // without a preset every part starts grey, until the visitor picks its color
+  const state = { ...(base ? base.colors : { body: 'grey', tray: 'grey', lining: 'grey', remote: 'grey' }) };
   state.remote = state.remote || state.body;
   const name = base ? base.name : 'Custom';
   const lists = { body: RM.palette, tray: RM.palette, lining: RM.leather, remote: RM.palette };
@@ -15,9 +16,10 @@
   function paint() {
     RM.paintLayers(stack, state);
     for (const part in lists) {
-      $('n-' + part).textContent = state[part].toUpperCase();
+      $('n-' + part).textContent = state[part] === 'grey' ? 'Choose a color' : state[part].toUpperCase();
       $('sw-' + part).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === state[part]));
     }
+    $('buy').disabled = $('add').disabled = Object.values(state).includes('grey'); // grey can't be ordered
   }
   for (const part in lists) {
     $('sw-' + part).innerHTML = lists[part].map(c => `<button data-c="${c}" style="background:${c}" aria-label="${part} ${c}"></button>`).join('');

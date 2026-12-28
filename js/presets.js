@@ -14,8 +14,9 @@ window.RM = (() => {
   ];
 
   // Stacked render layers (img/layers). The file names say "red" for orange and "blue" for navy.
-  const file = { '#D2592C': 'red', '#374869': 'blue', '#E8B732': 'yellow', '#F2ECE0': 'white' };
-  const hide = { '#9C6445': 'brown', '#2B2B2B': 'black', '#F2ECE0': 'white' };
+  // 'grey' = no color picked yet (designer only).
+  const file = { '#D2592C': 'red', '#374869': 'blue', '#E8B732': 'yellow', '#F2ECE0': 'white', grey: 'grey' };
+  const hide = { '#9C6445': 'brown', '#2B2B2B': 'black', '#F2ECE0': 'white', grey: 'grey' };
   // unknown colors (a cart saved before the palette changed) fall back to white
   const layerNames = c => [`body-${file[c.body] || 'white'}`, `tray-${file[c.tray] || 'white'}-${hide[c.lining] || 'brown'}`, `remote-${file[c.remote || c.body] || 'white'}`, 'items'];
   const srcset = n => `img/layers/m/${n}.webp 640w, img/layers/${n}.webp 1600w`;
