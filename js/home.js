@@ -43,7 +43,10 @@
     seqs[box.dataset.seq] = f => { want = Math.round(f); draw(); };
   });
 
-  // 06: the customizer layers, one stack per look
+  // 05: the light bar close-up, one picture per state
+  $('#bar').innerHTML = [...Array(7).keys()].map(i => `<img loading="lazy" decoding="async" src="img/${dir}bar-${i}.webp" alt="">`).join('');
+
+  // 07: the customizer layers, one stack per look
   const des = $('#vis-design');
   const looks = [['Ivory', ivory, ivory, brown, ivory], ['Midnight, yellow remote', navy, navy, black, yellow], ['Sunshine, navy tray', yellow, navy, white, yellow], ['Orange, ivory remote', orange, orange, brown, ivory], ['Yours: any mix', ivory, orange, white, navy]];
   let look = still.matches ? looks.length - 1 : 0;
@@ -117,14 +120,29 @@
       scene('#rooms', tl);
     }
 
-    // 05 Old speakers, record player, TV and phone connect one by one.
-    // the dotted Bluetooth line appears when the phone connects, at frame 50
+    // 05 Old speakers, record player, TV and phone connect one by one (frames 0-56), then the phone (57-62), the TV (63-68) and the record player (69-101) play.
+    // The close-up shows the light bar: blue = connected, green = playing. The dotted Bluetooth line appears when the phone connects, at frame 50.
     {
-      const o = { f: 0 }, tl = timeline(() => { seqs.inputs(o.f); $('#bt').classList.toggle('on', o.f >= 50); });
-      scene('#connect', tl.to(o, { f: 59, duration: 6 }).to({}, { duration: 1.6 }));
+      const o = { f: 0 }, src = $('#src'), waves = src.querySelectorAll('.waves'), bar = $('#bar'), states = bar.children;
+      const tl = timeline(() => {
+        const f = o.f, n = [32, 44, 52, 60, 66, 72].filter(x => f >= x).length; // state of the bar: 0 nothing, 1-3 connected, 4-6 playing
+        seqs.connect(f); $('#bt').classList.toggle('on', f >= 50);
+        src.classList.toggle('on', f >= 22); bar.classList.toggle('on', f >= 22);
+        [...states].forEach((im, i) => im.classList.toggle('on', i <= n)); waves.forEach((w, i) => w.classList.toggle('on', n === i + 4));
+      });
+      tl.to(o, { f: 56, duration: 6 });
+      [62, 68, 74].forEach((f, i) => tl.to(o, { f, duration: 0.7 }, i ? '+=1.4' : '+=0.5'));
+      scene('#connect', tl.to(o, { f: 101, duration: 2.4 }));
     }
 
-    // 06 Design: speaker, tray, leather and remote change color as you scroll.
+    // 06 The battery: turn over (0-30), a coin opens the screws (31-60), lid off, old battery out, new one in, lid on, turn back (130-150).
+    {
+      const o = { f: 0 }, tl = timeline(() => seqs.battery(o.f));
+      [[31, 1.7], [60, 2.4], [72, 1], [92, 1.5], [112, 1.5], [130, 1.4], [150, 1.5]].forEach(([f, duration]) => tl.to(o, { f, duration }, '>0.35'));
+      scene('#battery', tl.to({}, { duration: 0.8 }));
+    }
+
+    // 07 Design: speaker, tray, leather and remote change color as you scroll.
     {
       const tag = $('#tag');
       const show = i => { look = i; tag.textContent = looks[i][0]; paintLook(); };
