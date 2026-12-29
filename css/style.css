@@ -192,7 +192,7 @@ img, svg { display: block; max-width: 100%; }
 .seq { aspect-ratio: 4 / 3; }
 .seq canvas { display: block; width: 100%; height: 100%; }
 /* the longer a scene, the slower it plays */
-#tray { height: 520vh; } #remote, #rooms { height: 460vh; } #stack { height: 760vh; } #connect { height: 640vh; } #battery { height: 600vh; }
+#tray { height: 520vh; } #remote, #rooms { height: 460vh; } #stack { height: 760vh; } #connect { height: 640vh; } #battery { height: 780vh; }
 #vis-rooms { width: min(100%, 78svh); aspect-ratio: 1; }
 #vis-rooms > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 #vis-rooms > img + img { opacity: 0; }
@@ -274,7 +274,7 @@ img, svg { display: block; max-width: 100%; }
   .concept .lede p { font-size: 14px; }
   .concept { min-height: 108svh; }
   .concept .r1 { top: 42svh; } .concept .r2 { top: 66svh; }
-  .scene { height: 200svh; } #tray { height: 380svh; } #remote, #rooms { height: 340svh; } #stack { height: 540svh; } #connect { height: 460svh; } #battery { height: 430svh; }
+  .scene { height: 200svh; } #tray { height: 380svh; } #remote, #rooms { height: 340svh; } #stack { height: 540svh; } #connect { height: 460svh; } #battery { height: 560svh; }
   .stick { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; gap: 2svh; padding: calc(60px + env(safe-area-inset-top)) var(--pad) 12px; }
   .copy h2, .more h2, .gal h2 { font-size: 11vw; }
   .copy p { font-size: 13px; margin-top: 8px; }

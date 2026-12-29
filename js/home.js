@@ -135,10 +135,10 @@
       scene('#connect', tl.to(o, { f: 101, duration: 2.4 }));
     }
 
-    // 06 The battery: turn over (0-30), a coin opens the screws (31-60), lid off, old battery out, new one in, lid on, turn back (130-150).
+    // 06 The battery: turn over (0-30), a coin opens the screws (31-60), lid off, a hand grabs the loop (94) and pulls the battery out (120), new one in, lid on, turn back (184-204).
     {
-      const o = { f: 0 }, tl = timeline(() => seqs.battery(o.f));
-      [[31, 1.7], [60, 2.4], [72, 1], [92, 1.5], [112, 1.5], [130, 1.4], [150, 1.5]].forEach(([f, duration]) => tl.to(o, { f, duration }, '>0.35'));
+      const o = { f: 0 }, tl = timeline(() => seqs.battery2(o.f));
+      [[31, 1.7], [60, 2.4], [78, 1.2], [94, 1.4], [120, 1.9], [150, 2.1], [176, 1.8], [184, 0.7], [204, 1.5]].forEach(([f, duration]) => tl.to(o, { f, duration }, '>0.35'));
       scene('#battery', tl.to({}, { duration: 0.8 }));
     }
 
