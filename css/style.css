@@ -192,7 +192,7 @@ img, svg { display: block; max-width: 100%; }
 .seq { aspect-ratio: 4 / 3; }
 .seq canvas { display: block; width: 100%; height: 100%; }
 /* the longer a scene, the slower it plays */
-#tray { height: 520vh; } #remote, #rooms { height: 460vh; } #stack { height: 760vh; } #connect { height: 640vh; } #battery { height: 780vh; } #ports { height: 640vh; }
+#tray { height: 520vh; } #remote, #rooms { height: 460vh; } #stack { height: 760vh; } #connect { height: 640vh; } #battery { height: 780vh; } #ports { height: 640vh; } #app { height: 440vh; }
 #vis-rooms { width: min(100%, 78svh); aspect-ratio: 1; }
 #vis-rooms > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 #vis-rooms > img + img { opacity: 0; }
@@ -257,10 +257,15 @@ img, svg { display: block; max-width: 100%; }
 .pins { position: absolute; inset: 0; opacity: 0; transition: opacity .35s; } .pins.on { opacity: 1; }
 .pins i, .pins span { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px #fff; }
 .pins span { left: 49.7%; top: 27%; padding: 6px 14px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 600; white-space: nowrap; }
+/* the app: the real screens in a phone, each one fades in over the one before */
+#vis-app { width: auto; height: min(80svh, 78vw, 885px); aspect-ratio: 434 / 885; }
+#vis-app img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .4s; } #vis-app img.on { opacity: 1; }
+.does { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; max-width: 400px; font-size: 14px; line-height: 1.4; }
+.does li { padding-left: 14px; border-left: 2px solid var(--line); color: var(--mute); transition: border-color .3s; } .does b { display: block; font-size: 16px; } .does .on { border-color: var(--ink); } .does .on b { color: var(--ink); }
 /* timeline: a dot for every section, names next to it where there is room */
 .steps { position: fixed; z-index: 40; right: 10px; top: 50%; transform: translateY(-50%); }
 .steps::before { content: ''; position: absolute; right: 11px; top: 14px; bottom: 14px; width: 1px; background: #b9b9b2; }
-.steps a { position: relative; display: flex; align-items: center; justify-content: flex-end; height: min(30px, (100vh - 130px) / 11); padding-right: 28px; }
+.steps a { position: relative; display: flex; align-items: center; justify-content: flex-end; height: min(30px, (100vh - 130px) / 12); padding-right: 28px; }
 .steps a::after { content: ''; position: absolute; right: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1px solid var(--ink); transition: transform .2s var(--ease-out), background .2s; }
 .steps a[aria-current]::after { background: var(--ink); transform: scale(1.35); }
 .steps span { font-size: 12px; white-space: nowrap; padding: 2px 8px; border-radius: 99px; background: var(--bg); opacity: 0; visibility: hidden; transition: opacity .2s; }
@@ -297,7 +302,7 @@ img, svg { display: block; max-width: 100%; }
   .concept .lede p { font-size: 14px; }
   .concept { min-height: 108svh; }
   .concept .r1 { top: 42svh; } .concept .r2 { top: 66svh; }
-  .scene { height: 200svh; } #tray { height: 380svh; } #remote, #rooms { height: 340svh; } #stack { height: 540svh; } #connect { height: 460svh; } #battery { height: 560svh; } #ports { height: 460svh; }
+  .scene { height: 200svh; } #tray { height: 380svh; } #remote, #rooms { height: 340svh; } #stack { height: 540svh; } #connect { height: 460svh; } #battery { height: 560svh; } #ports { height: 460svh; } #app { height: 360svh; }
   .stick { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; gap: 2svh; padding: calc(60px + env(safe-area-inset-top)) var(--pad) 12px; }
   .copy h2, .more h2, .gal h2 { font-size: 11vw; }
   .copy p { font-size: 13px; margin-top: 8px; }
@@ -313,6 +318,8 @@ img, svg { display: block; max-width: 100%; }
   .pins span { font-size: 11px; padding: 4px 10px; } #vis-ports { width: min(100%, 35svh * 4 / 3); } #vis-ports canvas { border-radius: 14px; }
   .steps { right: 0; } .steps a { height: 28px; width: 24px; padding: 0; } .steps::before { right: 7px; } .steps a::after { right: 4px; width: 7px; height: 7px; }
   .steps span { position: absolute; right: 20px; border: 1px solid var(--line); } .steps.say a[aria-current] span { opacity: 1; visibility: visible; }
+  .does { grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-top: 10px; padding-right: 14px; font-size: 11px; line-height: 1.3; } .does li { padding-left: 9px; } .does b { font-size: 13px; }
+  #vis-app { width: auto; height: 100%; max-height: 50svh; }
   .tag { font-size: 18px; }
   .tiles { grid-template-columns: 1fr 1fr; }
   .tile:last-child:nth-child(odd) { grid-column: span 2; }
@@ -320,6 +327,6 @@ img, svg { display: block; max-width: 100%; }
   .more { padding: 9svh var(--pad); }
   .gal { padding: 7svh var(--pad) 9svh; }
 }
-@media (prefers-reduced-motion: reduce) { .scene, #tray, #remote, #stack, #rooms, #connect, #battery, #ports { height: auto; } .links .flow, #bt .dots { animation: none; } .on .ring { animation-play-state: paused; } .stick { position: static; height: auto; min-height: 100svh; } .ic-wifi *, .ic-tap *, .ic-bar *, .rm-chg, .ic-phone *, .ic-mic * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .scene, #tray, #remote, #stack, #rooms, #connect, #battery, #ports, #app { height: auto; } .links .flow, #bt .dots { animation: none; } .on .ring { animation-play-state: paused; } .stick { position: static; height: auto; min-height: 100svh; } .ic-wifi *, .ic-tap *, .ic-bar *, .rm-chg, .ic-phone *, .ic-mic * { animation: none !important; } }
 @media (max-width: 480px) { .nav .long { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

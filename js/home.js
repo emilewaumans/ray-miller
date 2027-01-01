@@ -46,7 +46,7 @@
   // 05: the light bar close-up, one picture per state
   $('#bar').innerHTML = [...Array(7).keys()].map(i => `<img loading="lazy" decoding="async" src="img/${dir}bar-${i}.webp" alt="">`).join('');
 
-  // 08: the customizer layers, one stack per look
+  // 09: the customizer layers, one stack per look
   const des = $('#vis-design');
   const looks = [['Ivory', ivory, ivory, brown, ivory], ['Midnight, yellow remote', navy, navy, black, yellow], ['Sunshine, navy tray', yellow, navy, white, yellow], ['Orange, ivory remote', orange, orange, brown, ivory], ['Yours: any mix', ivory, orange, white, navy]];
   let look = still.matches ? looks.length - 1 : 0;
@@ -160,7 +160,16 @@
       scene('#battery', tl.to({}, { duration: 0.8 }));
     }
 
-    // 08 Design: speaker, tray, leather and remote change color as you scroll.
+    // 08 The app: four screens, one after another. Reduced motion stays on the first.
+    {
+      const items = document.querySelectorAll('#does li'), screens = document.querySelectorAll('#vis-app img');
+      const show = n => { items.forEach((e, i) => e.classList.toggle('on', i === n)); screens.forEach((e, i) => e.classList.toggle('on', i <= n)); };
+      const tl = timeline(() => show(Math.min(3, Math.floor(tl.time()))));
+      scene('#app', tl.to({}, { duration: 4 }));
+      if (reduce) show(0);
+    }
+
+    // 09 Design: speaker, tray, leather and remote change color as you scroll.
     {
       const tag = $('#tag');
       const show = i => { look = i; tag.textContent = looks[i][0]; paintLook(); };
