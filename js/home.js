@@ -46,12 +46,23 @@
   // 05: the light bar close-up, one picture per state
   $('#bar').innerHTML = [...Array(7).keys()].map(i => `<img loading="lazy" decoding="async" src="img/${dir}bar-${i}.webp" alt="">`).join('');
 
-  // 07: the customizer layers, one stack per look
+  // 08: the customizer layers, one stack per look
   const des = $('#vis-design');
   const looks = [['Ivory', ivory, ivory, brown, ivory], ['Midnight, yellow remote', navy, navy, black, yellow], ['Sunshine, navy tray', yellow, navy, white, yellow], ['Orange, ivory remote', orange, orange, brown, ivory], ['Yours: any mix', ivory, orange, white, navy]];
   let look = still.matches ? looks.length - 1 : 0;
   const paintLook = () => [...des.children].forEach((el, i) => el.classList.toggle('on', i === look));
   near(des, () => { des.innerHTML = looks.map(([, body, tray, lining, remote]) => RM.layers({ body, tray, lining, remote }, { sizes: phoneQ.matches ? '210px' : '50vw' })).join(''); paintLook(); });
+
+  // timeline on the right: marks the section in the middle of the screen. The links are plain anchors, so a click jumps there at once.
+  const steps = $('#steps'), links = [...steps.children];
+  let hush;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => a.hash === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    steps.classList.toggle('names', e.target.classList.contains('scene'));
+    steps.classList.add('say'); clearTimeout(hush); hush = setTimeout(() => steps.classList.remove('say'), 1400); // phones: show the name for a moment
+  }), { rootMargin: '-50% 0px' });
+  links.forEach(a => io.observe($(a.hash)));
 
   if (!window.gsap) return;
   gsap.registerPlugin(ScrollTrigger);
@@ -77,19 +88,19 @@
 
     // 02 The remote comes off the speaker (frames 0-48), a hand lies over it (50-74) and the volume falls to level 1. The only gesture it has.
     {
-      const lvl = $('#lvl'), o = { v: 7, f: 0 };
-      const tl = timeline(() => { const v = Math.round(o.v); lvl.style.setProperty('--v', .10 + .108 * o.v); lvl.setAttribute('aria-label', 'Volume ' + v); seqs.fly(o.f); });
+      const lvl = $('#lvl'), waves = lvl.querySelectorAll('.w'), o = { v: 7, f: 0 };
+      const tl = timeline(() => { const v = Math.round(o.v); lvl.style.setProperty('--v', .10 + .108 * o.v); lvl.setAttribute('aria-label', 'Volume ' + v); waves.forEach((e, i) => e.style.opacity = (o.v - [.2, 2.6, 4.8][i]) / .8); seqs.fly(o.f); });
       tl.to(o, { f: 48, duration: 3 }).to(o, { f: 89, duration: 3 }, 3.4).to(o, { v: 1, duration: 0.9 }, 4.7).to({}, { duration: 0.8 });
       scene('#remote', tl);
     }
 
-    // 01 The lifted tray snaps on (frames 0-20), then keys (24-36), earbuds (38-58), phone (58-78) and tablet (78-92) land one by one. The earbuds and the phone glow green and charge.
+    // 01 The lifted tray snaps on (frames 0-20), then keys (24-36), earbuds (38-58), phone (58-78) and tablet (78-92) land one by one. The earbuds and the phone get a "Charging" label that fills up.
     {
-      const o = { f: 0 }, tl = timeline(() => seqs.tray(o.f));
+      const o = { f: 0 }, tl = timeline(() => seqs.tray2(o.f));
       [[21, 1.6], [37, 1.2], [58, 1.6], [78, 1.6], [92, 1.2]].forEach(([f, duration]) => tl.to(o, { f, duration }, '>0.35'));
       document.querySelectorAll('#chips li').forEach((b, i) => {
-        const c = { v: 0 };
-        tl.to(c, { v: 1, duration: 2.2, onUpdate() { b.querySelector('b').style.transform = `scaleX(${c.v})`; b.querySelector('em').textContent = Math.round(c.v * 100) + '%'; } }, [4.8, 6.8][i]);
+        const c = { v: 0 }, label = document.querySelectorAll('.chg')[i];
+        tl.to(c, { v: 1, duration: 2.2, onUpdate() { b.querySelector('b').style.transform = `scaleX(${c.v})`; b.querySelector('em').textContent = Math.round(c.v * 100) + '%'; label.style.setProperty('--v', c.v); label.classList.toggle('on', c.v > 0); } }, [4.8, 6.8][i]);
       });
       tl.to({}, { duration: 0.8 });
       scene('#tray', tl);
@@ -135,14 +146,21 @@
       scene('#connect', tl.to(o, { f: 101, duration: 2.4 }));
     }
 
-    // 06 The battery: turn over (0-30), a coin opens the screws (31-60), lid off, a hand grabs the loop (94) and pulls the battery out (120), new one in, lid on, turn back (184-204).
+    // 06 The back: the speaker turns (0-26), the lid comes off (30-42), flips and snaps on above the ports (62), the camera moves in (60-84), then the numbers appear.
+    {
+      const o = { f: 0 }, pins = $('#pins'), tl = timeline(() => { seqs.ports(o.f); pins.classList.toggle('on', o.f >= 85); });
+      [[28, 1.6], [42, 1.2], [62, 1.9], [89, 1.9]].forEach(([f, duration]) => tl.to(o, { f, duration }, '>0.35'));
+      scene('#ports', tl.to({}, { duration: 2 }));
+    }
+
+    // 07 The battery: turn over (0-30), a coin opens the screws (31-60), lid off, a hand grabs the loop (94) and pulls the battery out (120), new one in, lid on, turn back (184-204).
     {
       const o = { f: 0 }, tl = timeline(() => seqs.battery2(o.f));
       [[31, 1.7], [60, 2.4], [78, 1.2], [94, 1.4], [120, 1.9], [150, 2.1], [176, 1.8], [184, 0.7], [204, 1.5]].forEach(([f, duration]) => tl.to(o, { f, duration }, '>0.35'));
       scene('#battery', tl.to({}, { duration: 0.8 }));
     }
 
-    // 07 Design: speaker, tray, leather and remote change color as you scroll.
+    // 08 Design: speaker, tray, leather and remote change color as you scroll.
     {
       const tag = $('#tag');
       const show = i => { look = i; tag.textContent = looks[i][0]; paintLook(); };

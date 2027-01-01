@@ -8,13 +8,27 @@
 <title>Ray-Miller - speakers with a magnetic tray</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=26">
+<link rel="stylesheet" href="css/style.css?v=27">
 </head>
 <body>
 <nav class="nav">
   <div class="l"><a href="shop.html">Shop</a><a href="#tray">Features</a></div>
   <a class="logo" href="index.html">Ray-Miller</a>
   <div class="r"><a class="only-m" href="shop.html">Shop</a><button class="link" data-cart-open>Cart (<span data-cart-count>0</span>)</button><a class="btn" href="customize.html"><span>Design<span class="long"> it yourself</span></span> <i></i></a></div>
+</nav>
+
+<nav class="steps" id="steps" aria-label="Sections on this page">
+  <a href="#hero"><span>Start</span></a>
+  <a href="#tray"><span>01 Tray</span></a>
+  <a href="#remote"><span>02 Remote</span></a>
+  <a href="#stack"><span>03 Stack</span></a>
+  <a href="#rooms"><span>04 Rooms</span></a>
+  <a href="#connect"><span>05 Connect</span></a>
+  <a href="#ports"><span>06 Ports</span></a>
+  <a href="#battery"><span>07 Battery</span></a>
+  <a href="#more"><span>More</span></a>
+  <a href="#design"><span>08 Your colors</span></a>
+  <a href="#gallery"><span>Speakers</span></a>
 </nav>
 
 <section class="hero" id="hero">
@@ -37,7 +51,7 @@
         <li><span>Phone</span><i><b></b></i><em>0%</em></li>
       </ul>
     </div>
-    <div class="vis" id="vis-charge"><div class="seq" data-seq="tray" data-last="92" data-alt="The tray comes down and snaps on. Keys, earbuds, a phone and a tablet land on it one by one, and a green glow appears around the earbuds and the phone when they charge"></div></div>
+    <div class="vis" id="vis-charge"><div class="seq" data-seq="tray2" data-last="92" data-alt="The tray comes down and snaps on. Keys, earbuds, a phone and a tablet land on it one by one, and the earbuds and the phone get a label that says they are charging"></div><span class="chg c1"><svg viewBox="0 0 30 16" aria-hidden="true"><rect x="1" y="1" width="25" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><rect class="lv" x="3.5" y="3.5" width="20" height="9" rx="2" fill="currentColor"/><path d="M28.4 5.6v4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="bolt" d="M15.6 .8 9 9h4.2l-1.2 6.2L18.6 7h-4.2z"/></svg>Charging</span><span class="chg c2"><svg viewBox="0 0 30 16" aria-hidden="true"><rect x="1" y="1" width="25" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><rect class="lv" x="3.5" y="3.5" width="20" height="9" rx="2" fill="currentColor"/><path d="M28.4 5.6v4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="bolt" d="M15.6 .8 9 9h4.2l-1.2 6.2L18.6 7h-4.2z"/></svg>Charging</span></div>
   </div>
 </section>
 
@@ -49,7 +63,7 @@
       <p>The remote plays, skips and sets the volume. Lay a hand on it and the music drops to level 1. Lost it? Ping it from your phone.</p>
     </div>
     <div class="vis" id="vis-remote">
-      <div class="lvl" id="lvl" role="img" aria-label="Volume 7"><b></b><svg viewBox="0 0 40 30"><rect x="3" y="3" width="34" height="5.5" rx="2.7" fill="#D2592C"/><rect x="3" y="9.8" width="34" height="17.5" rx="5" fill="#374869"/><rect x="8" y="12.6" width="11" height="3.4" rx="1.7" fill="#fff" opacity=".85"/><g fill="#fff" opacity=".35"><circle cx="9" cy="20" r="1"/><circle cx="13.4" cy="20" r="1"/><circle cx="17.8" cy="20" r="1"/><circle cx="22.2" cy="20" r="1"/><circle cx="26.6" cy="20" r="1"/><circle cx="31" cy="20" r="1"/><circle cx="11.2" cy="23.4" r="1"/><circle cx="15.6" cy="23.4" r="1"/><circle cx="20" cy="23.4" r="1"/><circle cx="24.4" cy="23.4" r="1"/><circle cx="28.8" cy="23.4" r="1"/></g></svg></div><div class="seq" data-seq="fly" data-last="89" data-alt="The remote comes off the speaker towards you, then a white hand lies over it and its light turns brighter red"></div></div>
+      <div class="lvl" id="lvl" role="img" aria-label="Volume 7"><b></b><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M3.2 11.2h4.3l6.6-5.6c1-.85 2.3-.2 2.3 1.1v16.6c0 1.3-1.3 1.95-2.3 1.1l-6.6-5.6H3.2c-1.2 0-2-.8-2-2v-3.6c0-1.2.8-2 2-2z"/><path class="w" d="M21.6 10.8a7 7 0 0 1 0 8.4"/><path class="w" d="M26.6 7.2a12.6 12.6 0 0 1 0 15.6"/><path class="w" d="M31.6 3.6a18.4 18.4 0 0 1 0 22.8"/></svg></div><div class="seq" data-seq="fly" data-last="89" data-alt="The remote comes off the speaker towards you, then a white hand lies over it and its light turns brighter red"></div></div>
   </div>
 </section>
 
@@ -94,10 +108,22 @@
   </div>
 </section>
 
+<section class="scene" id="ports">
+  <div class="stick">
+    <div class="copy">
+      <span class="eyebrow">06 &middot; The ports</span>
+      <h2>Every port,<br>one lid.</h2>
+      <p>The lid at the back comes off and snaps onto the speaker with magnets, so you can't lose it.</p>
+      <ol class="ports"><li><b>Line out</b> an amplifier</li><li><b>Line in</b> a CD player</li><li><b>Phono</b> your record player, with a ground screw</li><li><b>USB-C</b> a laptop or phone</li><li><b>HDMI</b> your TV</li><li><b>Speakers</b> two older speakers</li><li><b>AUX</b> 3.5 mm, in and out</li><li><b>Power</b> the mains cable</li><li><b>USB-C</b> charges the speaker</li></ol>
+    </div>
+    <div class="vis" id="vis-ports"><div class="seq" data-seq="ports" data-last="89" data-alt="A yellow speaker turns around. The lid at the back comes off, flips over and snaps onto the speaker above the ports, then the camera moves in on the ports"></div><div class="pins" id="pins" aria-hidden="true"><i style="left:22.2%;top:44.6%">1</i><i style="left:30.8%;top:44.8%">2</i><i style="left:39.5%;top:45%">3</i><i style="left:55.6%;top:46.4%">4</i><i style="left:55.6%;top:72.4%">5</i><i style="left:68.9%;top:45.9%">6</i><i style="left:79.2%;top:46.3%">7</i><i style="left:68.6%;top:82.4%">8</i><i style="left:31.6%;top:81.2%">9</i><span>Held by magnets</span></div></div>
+  </div>
+</section>
+
 <section class="scene" id="battery">
   <div class="stick">
     <div class="copy">
-      <span class="eyebrow">06 &middot; Replaceable battery</span>
+      <span class="eyebrow">07 &middot; Replaceable battery</span>
       <h2>New battery,<br>same speaker.</h2>
       <p>Turn it over, open two screws with a coin and swap the battery yourself. No tools and no repair shop.</p>
     </div>
@@ -112,13 +138,13 @@
     <img loading="lazy" decoding="async" width="1920" height="1256" srcset="img/m/close-ivory.webp 640w, img/close-ivory.webp 1920w" sizes="(max-width: 800px) 210px, 50vw" alt="Close-up of the buttons and light bar on a warm white speaker">
     <img loading="lazy" decoding="async" width="1920" height="1256" srcset="img/m/close-mix.webp 640w, img/close-mix.webp 1920w" sizes="(max-width: 800px) 210px, 50vw" alt="Close-up of an orange speaker with a navy tray, white leather and a yellow remote">
   </div>
-  <ul class="tiles"><li class="tile ic-phone"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 37h6"/></svg><h3>Your phone, if you want</h3><p>Use the app when it helps. You never have to.</p></li><li class="tile ic-mic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="5" width="12" height="22" rx="6"/><path d="M11 22a13 13 0 0 0 26 0M24 35v8M18 43h12"/></svg><h3>Talk to it</h3><p>&ldquo;Hey box, play&hellip;&rdquo; Voice control, hands free.</p></li><li class="tile ic-tap"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="d1" cx="12" cy="24" r="4"/><circle class="d2" cx="24" cy="24" r="4"/><circle class="d3" cx="36" cy="24" r="4"/></svg><h3>Tap for your music</h3><p>1 tap: radio. 2 taps: your playlist. 3 taps: surprise me.</p></li><li class="tile ic-bar"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="28" width="36" height="12" rx="6"/><path class="bar" d="M10 18h28" stroke="#3fbf6a" stroke-width="3"/></svg><h3>Light bar + touch buttons</h3><p>Shows volume, battery and connection. Buttons on the front.</p></li><li class="tile ic-ports"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="18" width="14" height="12" rx="6"/><circle cx="31" cy="24" r="6"/><path d="M42 20v8"/></svg><h3>Ports</h3><p>USB-C, headphone jack, left and right out.</p></li></ul>
+  <ul class="tiles"><li class="tile ic-phone"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 37h6"/></svg><h3>Your phone, if you want</h3><p>Use the app when it helps. You never have to.</p></li><li class="tile ic-mic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="5" width="12" height="22" rx="6"/><path d="M11 22a13 13 0 0 0 26 0M24 35v8M18 43h12"/></svg><h3>Talk to it</h3><p>&ldquo;Hey box, play&hellip;&rdquo; Voice control, hands free.</p></li><li class="tile ic-tap"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="d1" cx="12" cy="24" r="4"/><circle class="d2" cx="24" cy="24" r="4"/><circle class="d3" cx="36" cy="24" r="4"/></svg><h3>Tap for your music</h3><p>1 tap: radio. 2 taps: your playlist. 3 taps: surprise me.</p></li><li class="tile ic-bar"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="28" width="36" height="12" rx="6"/><path class="bar" d="M10 18h28" stroke="#3fbf6a" stroke-width="3"/></svg><h3>Light bar + touch buttons</h3><p>Shows volume, battery and connection. Buttons on the front.</p></li></ul>
 </section>
 
 <section class="scene" id="design">
   <div class="stick">
     <div class="copy">
-      <span class="eyebrow">07 &middot; Your colors</span>
+      <span class="eyebrow">08 &middot; Your colors</span>
       <h2>Design it<br>yourself.</h2>
       <p>Speaker, tray, leather and remote: pick every color. &euro;149 with tray and remote in the box.</p>
       <p class="tag" id="tag">Ivory</p>
@@ -137,8 +163,8 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="js/presets.js?v=26"></script>
-<script src="js/cart.js?v=26"></script>
-<script src="js/home.js?v=26"></script>
+<script src="js/presets.js?v=27"></script>
+<script src="js/cart.js?v=27"></script>
+<script src="js/home.js?v=27"></script>
 </body>
 </html>
