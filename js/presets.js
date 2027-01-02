@@ -1,6 +1,9 @@
 // Shared data + helpers. Renders live in img/<id>.webp (+ img/m/<id>.webp for phones); a drawn speaker shows while loading or if missing.
 window.RM = (() => {
-  const PRICE = 149;
+  // Every price on the site comes from here. PRICE = speaker + remote + tray, TRAY = what you save without the tray,
+  // DUO = a speaker with a tray and one without, FRIEND = off a friend's first order, CREDIT = store credit for the one who invited them, per friend, for at most FRIENDS friends.
+  const PRICE = 499, TRAY = 100, DUO = 849, FRIEND = 20, CREDIT = 40, FRIENDS = 4;
+  const price = c => c.tray ? PRICE : PRICE - TRAY;
   // Only the colors that exist in the renders: speaker/tray/remote = orange, navy, yellow, warm white; lining = brown, black, warm white.
   const palette = ['#D2592C', '#374869', '#E8B732', '#F2ECE0'];
   const leather = ['#9C6445', '#2B2B2B', '#F2ECE0'];
@@ -18,15 +21,16 @@ window.RM = (() => {
   const file = { '#D2592C': 'red', '#374869': 'blue', '#E8B732': 'yellow', '#F2ECE0': 'white', grey: 'grey' };
   const hide = { '#9C6445': 'brown', '#2B2B2B': 'black', '#F2ECE0': 'white', grey: 'grey' };
   // unknown colors (a cart saved before the palette changed) fall back to white
-  const layerNames = c => [`body-${file[c.body] || 'white'}`, `tray-${file[c.tray] || 'white'}-${hide[c.lining] || 'brown'}`, `remote-${file[c.remote || c.body] || 'white'}`, 'items'];
+  // tray: null = without the tray ("-bare": the top of the speaker is visible and the remote lies on it)
+  const layerNames = c => { const bare = c.tray ? '' : '-bare'; return [`body-${file[c.body] || 'white'}${bare}`, c.tray && `tray-${file[c.tray] || 'white'}-${hide[c.lining] || 'brown'}`, `remote-${file[c.remote || c.body] || 'white'}${bare}`, c.tray && 'items']; };
   const srcset = n => `img/layers/m/${n}.webp 640w, img/layers/${n}.webp 1600w`;
   function layers(c, { items = false, sizes = '100vw' } = {}) {
     return '<div class="layers">' + layerNames(c).slice(0, items ? 4 : 3).map((n, i) =>
-      `<img sizes="${sizes}" srcset="${srcset(n)}" alt="${i ? '' : 'Ray-Miller speaker with magnetic tray'}">`).join('') + '</div>';
+      n ? `<img sizes="${sizes}" srcset="${srcset(n)}" alt="${i ? '' : 'Ray-Miller speaker'}">` : '<img hidden alt="">').join('') + '</div>';
   }
   function paintLayers(el, c) {
     const n = layerNames(c);
-    el.querySelectorAll('img').forEach((img, i) => { if (img.getAttribute('srcset') !== srcset(n[i])) img.srcset = srcset(n[i]); });
+    el.querySelectorAll('img').forEach((img, i) => { img.hidden = !n[i]; if (n[i] && img.getAttribute('srcset') !== srcset(n[i])) img.srcset = srcset(n[i]); });
   }
 
   /* Isometric speaker, drawn to match the renders: rounded body with smooth top band + perforated grille,
@@ -251,6 +255,9 @@ window.RM = (() => {
   }
 
   const euro = n => '€' + n;
+  // prices in the text: <span data-euro="PRICE">
+  const sums = { PRICE, BARE: PRICE - TRAY, TRAY, DUO, FRIEND, CREDIT, FRIENDS, DUO_OFF: 2 * PRICE - TRAY - DUO };
+  document.querySelectorAll('[data-euro]').forEach(e => { e.textContent = euro(sums[e.dataset.euro]); });
   const get = id => presets.find(p => p.id === id);
-  return { PRICE, palette, leather, presets, speakerSVG, layers, paintLayers, media, renderGrid, euro, get };
+  return { sums, price, palette, leather, presets, speakerSVG, layers, paintLayers, media, renderGrid, euro, get };
 })();
